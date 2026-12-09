@@ -135,9 +135,6 @@ export default function TeamVideoReel({ clips, posterImage }: Props) {
         </span>
         <span className="fv-team-reel__poster-cap">
           <span className="fv-team-reel__poster-title">Short introductions</span>
-          <span className="fv-team-reel__poster-meta">
-            {clips.length} on camera
-          </span>
         </span>
       </button>
 
@@ -229,7 +226,7 @@ export default function TeamVideoReel({ clips, posterImage }: Props) {
             <Link href={`/team/${clip.slug}`} className="fv-team-reel__name">
               {clip.name}
             </Link>
-            <TeamMeta member={clip} className="fv-team-reel__role fv-nums" />
+            <TeamMeta member={clip} showSince={false} className="fv-team-reel__role fv-nums" />
           </div>
 
           {clips.length > 1 ? (

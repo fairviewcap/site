@@ -57,7 +57,7 @@ export default async function TeamRail() {
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <p className="m-0 font-sans text-[15px] sm:text-[16px] tracking-[-0.015em] text-[var(--fv-fg)]">
-          The people you&apos;ll actually work with.
+          The people you&apos;ll work with.
         </p>
         <Link
           href="/team"
@@ -96,6 +96,7 @@ export default async function TeamRail() {
                   {member.name}
                 </p>
                 <TeamMeta
+                  showSince={false}
                   member={member}
                   className="mt-0.5 m-0 font-sans text-[12px] text-[var(--fv-muted)] fv-nums"
                 />

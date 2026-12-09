@@ -9,6 +9,7 @@
   --fv-sage: #64685f;
   /* Filled buttons / CTAs */
   --fv-btn: #7c857a;
+  --fv-logo-green: #0d905a;
   --fv-rule: rgba(20, 20, 20, 0.12);
   --fv-rule-strong: rgba(20, 20, 20, 0.22);
   --fv-radius-control: 7px;
@@ -210,23 +211,37 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 100%;
+  width: 100%;
+  max-width: 40rem;
   margin: 2.25rem auto 0;
 }
 
 .fv-hero__proof {
-  display: flex;
-  justify-content: center;
-  gap: 2.25rem;
-  width: max-content;
-  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
   margin: 0;
   text-align: center;
 }
 
+/* Three equal columns split by hairlines, like a spec panel.
+   No containers; color stays on the one action ("Let's talk"). */
 .fv-hero__proof-item {
   margin: 0;
   min-width: 0;
+  padding: 0.25rem 0.35rem;
+}
+
+.fv-hero__proof-item + .fv-hero__proof-item {
+  border-left: 1px solid var(--fv-rule-strong);
+}
+
+/* Labels may wrap on narrow phones ("Assets under management");
+   "Employee-owned" uses a non-breaking hyphen so it never splits. */
+.fv-hero__proof-item .fv-hero__proof-label {
+  /* Two lines each, broken by hand in the markup */
+  text-wrap: balance;
 }
 
 .fv-hero__proof-value {
@@ -238,7 +253,7 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
-  color: var(--fv-btn);
+  color: var(--fv-fg);
 }
 
 .fv-hero__proof-label {
@@ -279,6 +294,10 @@
   overflow: hidden;
   border-radius: var(--fv-radius-media);
   background: var(--fv-green);
+  /* Line up with the nav and team rail (content column, inside page padding) */
+  max-width: calc(var(--fv-content-max) - 2 * var(--fv-page-x));
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Shared fill for art-directed hero photography */
@@ -293,6 +312,60 @@
 .fv-hero__img {
   object-fit: cover;
   object-position: center;
+}
+
+/* Founder pull line over the hero photo */
+.fv-hero__quote {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 4rem 1.25rem 1.25rem;
+  color: #f2f1ef;
+  text-align: right;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.62), rgba(10, 10, 10, 0));
+}
+
+.fv-hero__quote blockquote {
+  margin: 0 0 0 auto;
+  max-width: 22rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.fv-hero__quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.9rem;
+  margin-top: 0.55rem;
+  font-size: 0.8125rem;
+  color: rgba(242, 241, 239, 0.78);
+}
+
+.fv-hero__quote-link {
+  color: #f2f1ef;
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 241, 239, 0.45);
+  text-underline-offset: 0.2em;
+}
+
+.fv-hero__quote-link:hover {
+  text-decoration-color: #f2f1ef;
+}
+
+@media (min-width: 900px) {
+  .fv-hero__quote {
+    left: auto;
+    width: 60%;
+    padding: 6rem 2rem 1.75rem;
+    background: linear-gradient(to top left, rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0) 70%);
+  }
 }
 
 .fv-hero__media > picture {
@@ -332,8 +405,9 @@
 
 .fv-home-dir {
   margin-top: 3.5rem;
+  /* Left edge lines up with the photo; the right side stays open */
   max-width: 36rem;
-  margin-inline: auto;
+  margin-inline: 0 auto;
 }
 
 @media (min-width: 768px) {
@@ -345,6 +419,7 @@
 .fv-home-dir .fv-continue {
   margin-top: 0;
   padding-top: 0;
+  text-align: left;
 }
 
 .fv-home-rail {
@@ -1220,12 +1295,12 @@ body {
   );
   background-size: 7px 7px;
   color: #f2f1ef;
-  padding: 2.5rem 0 2rem;
+  padding: 4.5rem 0 3.5rem;
 }
 
 @media (min-width: 768px) {
   .fv-footer {
-    padding: 3rem 0 2.25rem;
+    padding: 6rem 0 5rem;
   }
 }
 
@@ -1234,151 +1309,124 @@ body {
   z-index: 1;
 }
 
-.fv-footer__mark {
+/* Footer — a plain ledger. One size, one weight, two hairlines. */
+.fv-footer__wordmark {
   display: block;
-  width: 1.75rem;
-  height: 1.75rem;
-  margin: 0 0 1.75rem;
+  width: 8.5rem;
+  height: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+
+.fv-footer__seal {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.45rem;
+  vertical-align: -0.15em;
   filter: invert(1);
+  opacity: 0.8;
 }
 
-.fv-footer__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.65rem 2rem;
+/* Footer — grouped by space, no rules. One size; names full cream,
+   everything else a step lighter. */
+.fv-plain {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(242, 241, 239, 0.72);
 }
 
-@media (min-width: 640px) {
-  .fv-footer__grid {
-    grid-template-columns: 1fr 1fr;
-  }
+.fv-plain p {
+  margin: 0;
 }
 
-@media (min-width: 900px) {
-  .fv-footer__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2rem 2.25rem;
-  }
+.fv-footer a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 160ms ease;
 }
 
-.fv-footer__col {
+.fv-footer a:hover {
+  opacity: 0.65;
+}
+
+.fv-plain__name {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.4rem;
-  min-width: 0;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.45;
+  gap: 0.45rem;
 }
 
-.fv-footer__label {
-  margin: 0 0 0.15rem;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.fv-plain__name .fv-plain__strong {
+  /* Sits right under the line, as one signature block */
+  margin-top: -0.45rem;
+}
+
+.fv-plain__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  margin-top: 2.75rem;
+}
+
+.fv-plain__block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-style: normal;
+}
+
+.fv-plain__strong {
   color: #f2f1ef;
 }
 
-.fv-footer__col a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 160ms ease;
-}
-
-.fv-footer__col a:hover {
-  color: rgba(242, 241, 239, 0.7);
-}
-
-.fv-footer__nums,
-.fv-footer__crd {
+.fv-plain__nums {
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
 }
 
-.fv-footer__address {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  font-style: normal;
-}
-
-.fv-footer__cluster {
+.fv-plain .fv-plain__regs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 0.75rem;
+  gap: 0.25rem 1.5rem;
+  margin-top: 2.75rem;
 }
 
-.fv-footer__crd {
-  margin: 0.15rem 0 0;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: rgba(242, 241, 239, 0.62);
+.fv-plain__chips {
+  display: inline-flex;
+  gap: 0.5rem;
 }
 
-.fv-footer__chip {
+.fv-plain__chip {
   display: inline-flex;
   align-items: center;
   padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(242, 241, 239, 0.28);
+  border: 1px solid rgba(242, 241, 239, 0.32);
   border-radius: var(--fv-radius-control);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 12px;
+  font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
 }
 
-.fv-footer__chip:hover {
-  color: #f2f1ef;
+.fv-footer a.fv-plain__chip:hover {
+  opacity: 1;
   border-color: #f2f1ef;
 }
 
-.fv-footer__sep {
-  margin: 0 0.35rem;
-  color: rgba(242, 241, 239, 0.5);
-  font-weight: 400;
-}
-
-.fv-footer__base {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 2rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(242, 241, 239, 0.16);
-}
-
-@media (min-width: 900px) {
-  .fv-footer__base {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 2.5rem;
-  }
-}
-
-.fv-footer__legal {
-  margin: 0;
+.fv-plain .fv-plain__legal {
   max-width: 42rem;
+  margin-top: 1rem;
   font-size: 12px;
-  line-height: 1.45;
-  text-align: left;
-  color: rgba(242, 241, 239, 0.62);
 }
 
-.fv-footer__copy {
-  margin: 0;
-  flex: none;
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(242, 241, 239, 0.62);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "lnum" 1;
+@media (min-width: 768px) {
+  .fv-plain__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
 }
 
 /* Team directory — roster + filters */
@@ -12008,4 +12056,271 @@ html.fv-review-on {
   .fv-review-spot {
     padding: 0.22rem;
   }
+}
+
+/* ── Investment management: two promises, plain numbered lists ───────── */
+.fv-im-two {
+  display: grid;
+  gap: 2.75rem;
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .fv-im-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+  .fv-im-two__col {
+    padding-inline: 2.5rem;
+  }
+  .fv-im-two__col + .fv-im-two__col {
+    border-left: 1px solid var(--fv-rule-strong);
+  }
+}
+
+.fv-im-two__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.fv-im-two__title {
+  margin: 0 0 0.35rem;
+  text-wrap: balance;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--fv-fg);
+}
+
+.fv-im-two__col p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--fv-muted);
+}
+
+.fv-im-two__col .fv-im-two__lead {
+  color: var(--fv-fg);
+  font-weight: 600;
+}
+
+.fv-im-list {
+  list-style: none;
+  margin: 1.5rem auto 0;
+  padding: 0;
+  width: 100%;
+  max-width: 40rem;
+  text-align: left;
+  border-top: 1px solid var(--fv-rule-strong);
+}
+
+.fv-im-list__row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--fv-rule-strong);
+}
+
+.fv-im-list__idx {
+  grid-row: span 2;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fv-muted);
+}
+
+.fv-im-list__title {
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--fv-fg);
+}
+
+.fv-im-list__body {
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--fv-muted);
+}
+
+@media (min-width: 768px) {
+  .fv-im-list:not(.fv-im-list--parts) .fv-im-list__row {
+    grid-template-columns: 2.25rem 11rem minmax(0, 1fr);
+  }
+  .fv-im-list:not(.fv-im-list--parts) .fv-im-list__idx {
+    grid-row: auto;
+  }
+}
+
+.fv-im-test {
+  margin: 1.75rem auto 0;
+  max-width: 30rem;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--fv-fg);
+}
+
+/* ── Investment management: top-down stages ─────────────────────────── */
+.fv-im-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--fv-rule-strong);
+}
+
+.fv-im-funnel > .fv-wm__prose + .fv-im-stage {
+  margin-top: 2.5rem;
+}
+
+.fv-im-stage__idx {
+  margin: 0 0 0.4rem;
+  font-size: 13px;
+  color: var(--fv-muted);
+}
+
+.fv-im-stage__title {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: clamp(1.3rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--fv-fg);
+}
+
+.fv-im-stage .fv-wm__prose {
+  margin-inline: auto;
+  text-align: left;
+}
+
+.fv-im-stage .fv-im-themes {
+  align-self: stretch;
+}
+
+.fv-im-stage .fv-im-macro__media {
+  align-self: center;
+}
+
+.fv-im-macro__plane--placeholder {
+  background: #dddad4;
+}
+
+.fv-im-list__row--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .fv-im-list:not(.fv-im-list--parts) .fv-im-list__row--plain {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+.fv-im-test--goal {
+  margin: 0 auto 1.1rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+}
+
+/* Multi-paragraph rows (Portfolio implementation) */
+.fv-im-list__paras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* First stage sits right under the "Our process" heading */
+.fv-im-funnel > .fv-wm__section-title + .fv-im-stage {
+  margin-top: 0.75rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Investment objective: set-up statement ahead of the strategy */
+.fv-im-objective__text {
+  margin: 0;
+  max-width: 38rem;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+  color: var(--fv-fg);
+}
+
+/* ── Investment management: clear section starts ──────────────────────
+   Each main section opens on a full-width dark rule with a number above
+   its title. Sub-sections (macro, themes) sit inside without rules. */
+.fv-wm__section.fv-im-block {
+  width: 100%;
+  margin-top: 6.5rem;
+  padding-top: 3.25rem;
+  border-top: 1px solid var(--fv-fg);
+}
+
+.fv-im-block__idx {
+  margin: 0 0 0.75rem;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fv-green);
+}
+
+.fv-im-block > .fv-wm__section-title {
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  margin-bottom: 1.5rem;
+}
+
+.fv-im-objective__text {
+  margin-inline: auto;
+}
+
+/* Sub-sections inside "Our process": no rules, smaller titles */
+.fv-im-stage,
+.fv-im-funnel > .fv-wm__section-title + .fv-im-stage {
+  margin-top: 4.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.fv-im-funnel > .fv-wm__section-title + .fv-im-stage {
+  margin-top: 1rem;
+}
+
+.fv-im-stage__title {
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  margin-bottom: 0.9rem;
+}
+
+.fv-im-stage__title::before {
+  content: "";
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  margin: 0 auto 0.9rem;
+  background: var(--fv-green);
+}
+
+.fv-im-page .fv-wm__lede {
+  text-wrap: balance;
+}
+
+.fv-hero__eyebrow {
+  margin: 0 0 0.85rem;
 }

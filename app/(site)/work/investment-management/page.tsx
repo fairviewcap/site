@@ -2,11 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContinueBar from "@/components/ContinueBar";
 import HeroPhoto from "@/components/HeroPhoto";
-import ImBookSleeves from "@/components/ImBookSleeves";
-import ImEquityStep, {
-  ImEquitySteps,
-  type EquityStepId,
-} from "@/components/ImEquityStep";
 import PageEnter from "@/components/PageEnter";
 import ReviewSpot from "@/components/review/ReviewSpot";
 import { FIRM } from "@/lib/firm";
@@ -14,38 +9,62 @@ import { FIRM } from "@/lib/firm";
 export const metadata: Metadata = {
   title: "Investment Management | Fairview Capital",
   description:
-    "A ticker is just a string of letters. We buy what's underneath it. 25 to 30 deeply researched companies built on five-year models, direct due diligence, and simple arithmetic.",
+    "Built around you. Researched by us. Custom portfolios backed by an in-house research team.",
 };
 
-const EQUITY_PROCESS: {
-  index: string;
-  title: string;
-  diagram: EquityStepId;
-  body: string;
-}[] = [
+/*
+ * Copy drafted from the investment team's notes (Dec 2026). Bracketed
+ * [ ] text is a blank the team still has to fill. The objective line in
+ * "What we're trying to do" needs compliance (Marcia) sign-off.
+ */
+
+// Copy below is the investment team's own wording (Dec 2026 notes), with
+// light grammar fixes only.
+const PICK_STEPS: { title: string; body: string }[] = [
   {
-    index: "01",
     title: "In-house assessment",
-    diagram: "assess",
-    body: "Before investing, we conduct extensive assessments of each company's business, management, and markets.",
+    body: "We conduct extensive assessments of each company\u2019s business, management and markets.",
   },
   {
-    index: "02",
     title: "Five-year projections",
-    diagram: "project",
-    body: "We build detailed five-year financial projections for the companies we own. We continuously monitor and update them, aiming to understand how the company will be competing and performing far into the future.",
+    body: "We prepare detailed five-year financial projections, which we continuously monitor and update. We seek to understand how the company will be competing and performing far into the future.",
   },
   {
-    index: "03",
     title: "Direct research",
-    diagram: "research",
-    body: "Our research includes meetings with company management, industry experts, and other research analysts.",
+    body: "Our research includes meetings with company management, industry experts and other research analysts.",
   },
   {
-    index: "04",
     title: "Disciplined valuation",
-    diagram: "value",
-    body: "We undertake a rigorous valuation analysis of each company, comparing it against the overall market and its peers, with a focus on current prices relative to earnings and cash flow quality and growth.",
+    body: "We undertake a rigorous valuation analysis of each company based on comparisons with the overall market and peers, focusing on current prices relative to earnings and cash flow quality and growth.",
+  },
+];
+
+const PARTS: { title: string; body: string[] }[] = [
+  {
+    title: "Equity portfolio implementation",
+    body: [
+      "Guided by our macro research and relative valuations, we form an investment view and strategic weightings for each of the eleven S&P 500 industry sectors, and many sub-sectors. We then identify and select only the best companies within each sector, based on long-term risk and return profile, for inclusion in our model portfolio.",
+    ],
+  },
+  {
+    title: "Passive portfolio implementation",
+    body: [
+      "Fairview also provides passive portfolios consisting of low-cost, liquid ETFs that are actively developed based on our macro views and detailed assessment of all eleven sectors in the S&P 500.",
+      "Our Strategic Passive portfolio provides tactical exposure to each S&P 500 sector, with above-market weightings allocated to more attractive sectors and reduced exposure to less favorable sectors, based on relative valuation, earnings growth outlooks, cyclical, secular and defensive attributes, and broader themes.",
+      "Our Aggressive Passive portfolio has broad exposure to the S&P 500 as a base, with targeted exposure to sectors, themes and factors that are well positioned for near-term appreciation.",
+    ],
+  },
+  {
+    title: "Special situations",
+    body: [
+      "For clients with concentrated wealth, we develop customized portfolios and plans for reducing wealth concentration, diversifying exposure and managing the tax impacts of low-basis assets.",
+    ],
+  },
+  {
+    title: "Fixed income and alternatives",
+    body: [
+      "Depending on client profile and objectives, allocations to fixed income, international equities and alternatives such as gold are added to enhance diversification and risk-adjusted portfolio composition.",
+    ],
   },
 ];
 
@@ -87,14 +106,10 @@ export default function InvestmentManagementPage() {
               Investment Management
             </p>
             <h1 className="fv-wm__title" data-enter="1">
-              A ticker is just a string of letters. We buy what&apos;s
-              underneath it.
+              Built around you.
+              <br />
+              Researched by us.
             </h1>
-            <p className="fv-wm__lede" data-enter="2">
-              25 to 30 deeply researched companies. Built on five-year financial
-              models, direct due diligence, and simple arithmetic, not
-              short-term market guesses.
-            </p>
           </div>
 
           <figure className="fv-wm-hero__media" data-enter="3">
@@ -107,122 +122,126 @@ export default function InvestmentManagementPage() {
         <div className="fv-frame pt-12 pb-20 sm:pt-16 sm:pb-28">
           <article className="fv-wm">
             <section
-              className="fv-wm__section fv-wm__section--first fv-wm__section--center"
-              aria-labelledby="im-equity"
+              className="fv-wm__section fv-wm__section--first fv-im-two"
+              aria-label="What makes our approach different"
               data-enter="4"
             >
-            <h2
-              id="im-equity"
-              className="fv-wm__section-title fv-wm__section-title--center"
-            >
-              Our core equity strategy
-            </h2>
-            <div className="fv-wm__prose">
-              <p>
-                Our objective is simple: grow and preserve capital by generating
-                long-term compounded returns that exceed broad equity market
-                averages. We do this by participating in rising markets and
-                outperforming when markets decline. Accounts are built around
-                your time horizon, risk, and circumstances.
-              </p>
-              <p>
-                Our model equity portfolio is a diversified collection of
-                deeply researched, best-in-class businesses with visible and
-                durable strengths.
-              </p>
-            </div>
-
-            <ImEquitySteps>
-              {EQUITY_PROCESS.map((step, i) => (
-                <li key={step.index} className="fv-im-step">
-                  <figure className="fv-im-step__media">
-                    <div className="fv-im-step__plane">
-                      <ImEquityStep id={step.diagram} index={i} />
-                    </div>
-                  </figure>
-                  <div className="fv-im-step__copy">
-                    <p className="fv-wm__pillar-index" aria-hidden>
-                      {step.index}
-                    </p>
-                    <h3 className="fv-wm__pillar-title">{step.title}</h3>
-                    <p className="fv-wm__pillar-body">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ImEquitySteps>
-          </section>
-
-          <section
-            className="fv-wm__section fv-wm__section--center"
-            aria-labelledby="im-macro"
-          >
-            <h2
-              id="im-macro"
-              className="fv-wm__section-title fv-wm__section-title--center"
-            >
-              Macro trends &amp; economic scenarios
-            </h2>
-            <div className="fv-wm__prose">
-              <p>
-                We study and assess the broader economic and geopolitical
-                environment to shape our outlook on key investment
-                factors. Including GDP, inflation, employment, interest rates,
-                currency, monetary policy, and fiscal trends.
-              </p>
-              <p>
-                We recognize that this is an inexact science, and that most
-                economists are more often wrong than right. At any point in
-                time, divergent outcomes can carry reasonably high
-                probabilities. Accordingly, we seek to identify and understand
-                all possible scenarios. Positioning our portfolios to diversify
-                and benefit from opportunities, while also mitigating risks.
-              </p>
-            </div>
-
-            <figure className="fv-im-macro__media">
-              <div className="fv-im-macro__plane">
-                <picture>
-                  <source
-                    media="(min-width: 768px)"
-                    srcSet="/photography/investment-management/macro-h.avif"
-                    type="image/avif"
-                    width={2400}
-                    height={1200}
-                  />
-                  <img
-                    src="/photography/investment-management/macro-v.avif"
-                    alt="A cargo ship on open water, storm to one side and light to the other."
-                    width={1600}
-                    height={2000}
-                    className="fv-hero-photo"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </picture>
+              <div className="fv-im-two__col">
+                <h2 className="fv-im-two__title">No two portfolios are alike.</h2>
+                <p>
+                  Every account is custom-tailored to align with your unique
+                  investment needs, time horizon, risk profile and liquidity
+                  needs.
+                </p>
+                <p>
+                  Many clients have concentrated wealth in assets such as
+                  privately owned businesses or appreciated equity positions in
+                  the companies where they work. In such instances, we develop
+                  customized portfolios and plans for reducing wealth
+                  concentration, diversifying exposure and managing the tax
+                  impacts of low-basis assets.
+                </p>
               </div>
-            </figure>
-          </section>
+              <div className="fv-im-two__col">
+                <h2 className="fv-im-two__title">
+                  A ticker is just a string of letters. We invest in what&apos;s
+                  underneath it.
+                </h2>
+                <p>
+                  Our research team is composed of three analysts, two of them
+                  CFA charterholders, with [XX] years of combined investing
+                  experience. They read the filings, build the models and meet
+                  management themselves.
+                </p>
+                <p>
+                  What they look for doesn&apos;t change: long-term earnings
+                  growth, an attractive valuation and a durable market
+                  position, or moat.
+                </p>
+              </div>
+            </section>
 
-          <section
-            className="fv-wm__section fv-wm__section--center"
-            aria-labelledby="im-themes"
-          >
-            <h2
-              id="im-themes"
-              className="fv-wm__section-title fv-wm__section-title--center"
+            <section
+              className="fv-wm__section fv-wm__section--center fv-im-objective fv-im-block"
+              aria-labelledby="im-objective"
             >
-              Long-term investment themes
-            </h2>
-            <div className="fv-wm__prose">
-              <p>
-                We also focus on major trends in the economy and society to find
-                attractive, sustainable investment themes. We invest in
-                companies well positioned to address and benefit from themes
-                such as:
+              <p className="fv-im-block__idx fv-nums" aria-hidden>
+                01
               </p>
-            </div>
+              <h2
+                id="im-objective"
+                className="fv-wm__section-title fv-wm__section-title--center"
+              >
+                Our investment objective
+              </h2>
+              <p className="fv-im-objective__text">
+                Fairview&apos;s investment objective is to grow and preserve
+                capital by generating long-term compounded returns that exceed
+                broad equity market averages, by participating in up markets and
+                outperforming in down markets. We seek to avoid permanent loss of
+                capital.
+              </p>
+            </section>
 
-            <ul className="fv-im-themes">
+            <section
+              className="fv-wm__section fv-wm__section--center fv-im-funnel fv-im-block"
+              aria-labelledby="im-how"
+            >
+              <p className="fv-im-block__idx fv-nums" aria-hidden>
+                02
+              </p>
+              <h2
+                id="im-how"
+                className="fv-wm__section-title fv-wm__section-title--center"
+              >
+                Our process
+              </h2>
+
+              <div className="fv-im-stage" aria-labelledby="im-stage-economy">
+                <h3 id="im-stage-economy" className="fv-im-stage__title">
+                  Macro trends &amp; economic scenarios
+                </h3>
+                <div className="fv-wm__prose">
+                  <p>
+                    We study and assess the macroeconomic and geopolitical
+                    environment to form views on the outlook for key investment
+                    factors, including GDP, inflation, employment, interest
+                    rates, currency, monetary policy and fiscal trends.
+                  </p>
+                  <p>
+                    We realize that this is an inexact science, that most
+                    economists are more often wrong than right, and that at any
+                    point in time divergent outcomes can have reasonably high
+                    probabilities. Accordingly, we seek to identify and
+                    understand all possible scenarios and position our
+                    portfolios to diversify and benefit from opportunities,
+                    while also mitigating risks.
+                  </p>
+                  <p>
+                    We also consider the need to preserve purchasing power for
+                    dollar-denominated clients, with investments in companies
+                    with hard assets, pricing power and significant exports.
+                  </p>
+                </div>
+                {/* Photo to come: the client passed on the cargo-ship image. */}
+                <figure className="fv-im-macro__media" aria-hidden>
+                  <div className="fv-im-macro__plane fv-im-macro__plane--placeholder" />
+                </figure>
+              </div>
+
+              <div className="fv-im-stage" aria-labelledby="im-themes">
+                <h3 id="im-themes" className="fv-im-stage__title">
+                  Long-term investment themes
+                </h3>
+                <div className="fv-wm__prose">
+                  <p>
+                    We also focus on major trends in the economy and society to
+                    find attractive and sustainable investment themes. We invest
+                    in companies that are well positioned to address and benefit
+                    from themes such as:
+                  </p>
+                </div>
+                <ul className="fv-im-themes">
               {THEMES.map((theme, i) => {
                 const index = String(i + 1).padStart(2, "0");
                 return (
@@ -248,71 +267,118 @@ export default function InvestmentManagementPage() {
                 );
               })}
             </ul>
+              </div>
 
-            <div className="fv-wm__prose fv-wm__prose--follow">
-              <p>
-                We also consider the need to preserve purchasing power for
-                dollar-denominated clients, investing in companies with hard
-                assets, pricing power, and significant exports.
-              </p>
-            </div>
-          </section>
+            </section>
 
-          <section
-            className="fv-wm__section fv-wm__section--center"
-            aria-labelledby="im-impl"
-          >
-            <h2
-              id="im-impl"
-              className="fv-wm__section-title fv-wm__section-title--center"
+            <section
+              className="fv-wm__section fv-wm__section--center fv-im-block"
+              aria-labelledby="im-equity"
             >
-              Portfolio implementation
-            </h2>
-            <div className="fv-wm__prose">
-              <p>
-                Guided by our macro research and relative valuations, we form an
-                investment view and set strategic weightings for each of the
-                eleven S&amp;P 500 industry sectors, and many sub-sectors. We
-                then identify and select only the best companies within each
-                sector, based on long-term risk and return profile, for
-                inclusion in our model portfolio. Ultimately, all client
-                portfolios are diversified and positioned to generate
-                attractive, risk-adjusted returns over the long term.
+              <p className="fv-im-block__idx fv-nums" aria-hidden>
+                03
               </p>
-            </div>
+              <h2
+                id="im-equity"
+                className="fv-wm__section-title fv-wm__section-title--center"
+              >
+                Our core equity strategy
+              </h2>
+              <div className="fv-wm__prose">
+                <p>
+                  Our model equity portfolio is a diversified collection of 25
+                  to 30 deeply researched, best-in-class companies with visible
+                  and durable attributes.
+                </p>
+              </div>
+              <ol className="fv-im-list">
+                {PICK_STEPS.map((step) => (
+                  <li key={step.title} className="fv-im-list__row fv-im-list__row--plain">
+                    <span className="fv-im-list__title">{step.title}</span>
+                    <span className="fv-im-list__body">{step.body}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="fv-im-test">
+                Every company in our model portfolio undergoes rigorous
+                underwriting and ultimately must pass our litmus test: will we
+                still want to own this business ten years from now?
+              </p>
+            </section>
 
-            <ImBookSleeves />
-          </section>
-
-          <section
-            className="fv-wm__section fv-wm__section--close fv-wm__section--center"
-            aria-labelledby="im-close"
-          >
-            <h2
-              id="im-close"
-              className="fv-wm__section-title fv-wm__section-title--center"
+            <section
+              className="fv-wm__section fv-wm__section--center fv-im-block"
+              aria-labelledby="im-impl"
             >
-              Several futures.
-              <br />
-              One careful portfolio.
-            </h2>
-            <figure className="fv-im-impl__media">
+              <p className="fv-im-block__idx fv-nums" aria-hidden>
+                04
+              </p>
+              <h2
+                id="im-impl"
+                className="fv-wm__section-title fv-wm__section-title--center"
+              >
+                Portfolio implementation
+              </h2>
+              <div className="fv-wm__prose">
+                <p>
+                  Depending on client profile, needs and objectives, we allocate
+                  investment funds to our portfolio companies, domestic equity
+                  ETFs, international ETFs, fixed income ETFs or alternative
+                  assets.
+                </p>
+              </div>
+              <ol className="fv-im-list fv-im-list--parts">
+                {PARTS.map((part, i) => (
+                  <li key={part.title} className="fv-im-list__row">
+                    <span className="fv-im-list__idx fv-nums" aria-hidden>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="fv-im-list__title">{part.title}</span>
+                    <span className="fv-im-list__paras">
+                      {part.body.map((para) => (
+                        <span key={para.slice(0, 24)} className="fv-im-list__body">
+                          {para}
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="fv-im-test">
+                Ultimately, all client portfolios are diversified and positioned
+                to generate attractive risk-adjusted returns over the long term.
+              </p>
+            </section>
+
+            <section
+              className="fv-wm__section fv-wm__section--close fv-wm__section--center fv-im-block"
+              aria-labelledby="im-close"
+            >
+              <h2
+                id="im-close"
+                className="fv-wm__section-title fv-wm__section-title--center"
+              >
+                Several futures.
+                <br />
+                One customized portfolio for you.
+              </h2>
+              <figure className="fv-im-impl__media">
               <div className="fv-wm-hero__plane">
                 <HeroPhoto id="zoom" imgClassName="fv-hero-photo" />
               </div>
             </figure>
-            <div className="fv-wm__prose fv-im-impl__close">
-              <p>
-                If you want research that prepares for more than one
-                outcome. We&apos;re easy to reach.
-              </p>
-            </div>
-            <Link href={FIRM.contactHref} className="fv-wm__cta">
-              Let&apos;s talk
-            </Link>
-          </section>
+              <div className="fv-wm__prose fv-im-impl__close">
+                <p>
+                  If you want research that prepares for more than one outcome,
+                  we&apos;re easy to reach.
+                </p>
+              </div>
+              <Link href={FIRM.contactHref} className="fv-wm__cta">
+                Let&apos;s talk
+              </Link>
+            </section>
 
-          <ContinueBar
+            <ContinueBar
             items={[
               {
                 href: "/work/wealth-management",
