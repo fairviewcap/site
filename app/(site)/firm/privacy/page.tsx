@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContinueBar from "@/components/ContinueBar";
 import PageEnter from "@/components/PageEnter";
+import PrivacyRedact from "@/components/PrivacyRedact";
 import PrivacyTheme from "@/components/PrivacyTheme";
 import { FIRM } from "@/lib/firm";
 
@@ -32,8 +33,9 @@ export default function PrivacyPage() {
             <div className="fv-privacy__body" data-enter="1">
               <p>
                 Even when we work with multiple generations of the same family,
-                each relationship is treated as its own. We don’t share your
-                information unless you ask us to, or the law requires it.
+                each relationship is treated as its own. We don’t share{" "}
+                <PrivacyRedact>your information</PrivacyRedact> unless you ask
+                us to, or the law requires it.
               </p>
               <p>
                 We understand that financial matters are inherently sensitive.

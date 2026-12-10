@@ -11,11 +11,11 @@ import WmPillarVisual, {
 } from "@/components/WmPillarVisual";
 import { FIRM } from "@/lib/firm";
 
-const WmAssetUnify = dynamic(() => import("@/components/WmAssetUnify"));
 const WmDomainsRail = dynamic(() => import("@/components/WmDomainsRail"));
 const WmHorizonSwitch = dynamic(() => import("@/components/WmHorizonSwitch"));
 const WmIphoneMedia = dynamic(() => import("@/components/WmIphoneMedia"));
 const WmLifeHorizon = dynamic(() => import("@/components/WmLifeHorizon"));
+const WmOnePlan = dynamic(() => import("@/components/WmOnePlan"));
 const WmTwoFutures = dynamic(() => import("@/components/WmTwoFutures"));
 
 export const metadata: Metadata = {
@@ -299,7 +299,7 @@ export default function WealthManagementPage() {
                 </p>
               </div>
 
-              <WmAssetUnify />
+              <WmOnePlan />
             </section>
 
             <section

@@ -33,13 +33,15 @@ export const FIGURES = {
   },
 } as const satisfies Record<string, MeasuredFigure>;
 
-const AS_OF_FORMAT = new Intl.DateTimeFormat("en-GB", {
+// UTC on both ends: a stored date must never shift a day in the reader's zone.
+const AS_OF_FORMAT = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
-  month: "short",
+  month: "long",
   year: "numeric",
+  timeZone: "UTC",
 });
 
-/** “As of 31 Mar 2026” — honest provenance for any measured claim. */
+/** “As of September 30, 2026” — honest provenance for any measured claim. */
 export function formatAsOf(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   const date = new Date(Date.UTC(y, m - 1, d));

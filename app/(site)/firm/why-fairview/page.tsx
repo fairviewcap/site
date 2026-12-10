@@ -64,16 +64,7 @@ export default function WhyFairviewPage() {
           </>
         }
       >
-        <div className="fv-why-cine__letter-pair">
-          <figure className="fv-why-cine__letter-photo">
-            <img
-              src="/photography/founder/founder.avif"
-              alt="Andrew F. Mathieson, Founder"
-              width={228}
-              height={286}
-              className="fv-hero-photo"
-            />
-          </figure>
+        <div className="fv-why-cine__letter-body">
           <div className="fv-why__prose">
             <p>
               In March 1995, with young children, a big mortgage, and a
@@ -97,9 +88,19 @@ export default function WhyFairviewPage() {
               independent and internally owned&mdash;and we intend to keep it
               that way.
             </p>
-            <p className="fv-why__signoff">
-              Andrew F. Mathieson, Founder
-            </p>
+            <div className="fv-why__signoff">
+              <img
+                src="/photography/founder/founder.avif"
+                alt=""
+                width={228}
+                height={286}
+                className="fv-why__signoff-photo"
+              />
+              <p className="fv-why__signoff-name">
+                Andrew F. Mathieson
+                <span>Founder</span>
+              </p>
+            </div>
           </div>
         </div>
       </WhyOpener>
@@ -109,39 +110,49 @@ export default function WhyFairviewPage() {
 
         <section
           id="research"
-          className="fv-why__section fv-why__section--know"
+          className="fv-why__section fv-why-research"
           aria-labelledby="why-research"
         >
-          <h2 id="why-research" className="fv-why__h2">
-            A portfolio you can
-            <br />
-            actually understand.
-          </h2>
+          <figure className="fv-why-research__media">
+            <HeroPhoto
+              id="zoom"
+              variant="tall"
+              imgClassName="fv-hero-photo"
+            />
+          </figure>
 
-          <div className="fv-why__prose">
-            <p>
-              Most wealth managers are middlemen. They collect a fee to hand
-              your capital over to third-party fund managers or computer
-              algorithms. We built an in-house research team to do the work
-              the old-fashioned way instead.
-            </p>
-            <p>
-              Before we commit a single dollar of your capital, someone in
-              this building studies the underlying business: its balance
-              sheet, its competitive moat, its management, and what it&apos;s
-              actually worth compared to its ticker price. We often track a
-              company for years, waiting for the price to make sense.
-            </p>
-            <p>
-              It&apos;s a much slower way to operate than chasing whatever is
-              fashionable on Wall Street, but it&apos;s the only way we know
-              how to be sure of what we own.
-            </p>
-            <p>
-              We take the same approach to our client list. We limit the
-              number of families we work with so we can actually know
-              them. Not just bill them.
-            </p>
+          <div className="fv-why-research__copy">
+            <h2 id="why-research" className="fv-why__h2 fv-why-research__h2">
+              A portfolio you can
+              <br />
+              actually understand.
+            </h2>
+
+            <div className="fv-why__prose">
+              <p>
+                Most wealth managers are middlemen. They collect a fee to hand
+                your capital over to third-party fund managers or computer
+                algorithms. We built an in-house research team to do the work
+                the old-fashioned way instead.
+              </p>
+              <p>
+                Before we commit a single dollar of your capital, someone in
+                this building studies the underlying business: its balance
+                sheet, its competitive moat, its management, and what it&apos;s
+                actually worth compared to its ticker price. We often track a
+                company for years, waiting for the price to make sense.
+              </p>
+              <p>
+                It&apos;s a much slower way to operate than chasing whatever is
+                fashionable on Wall Street, but it&apos;s the only way we know
+                how to be sure of what we own.
+              </p>
+              <p>
+                We take the same approach to our client list. We limit the
+                number of families we work with so we can actually know
+                them. Not just bill them.
+              </p>
+            </div>
           </div>
         </section>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
+import { whyPaperUnderNav } from "@/lib/why-opener";
 
 const TWEEN_MS = 420;
 
@@ -15,11 +16,7 @@ export default function WhyTheme() {
     root.dataset.whyField = "cine";
 
     const update = () => {
-      const cine = document.querySelector(".fv-why-cine");
-      const paper =
-        cine instanceof HTMLElement &&
-        cine.getBoundingClientRect().bottom <= 72;
-      root.dataset.whyField = paper ? "paper" : "cine";
+      root.dataset.whyField = whyPaperUnderNav() ? "paper" : "cine";
     };
 
     update();

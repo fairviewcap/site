@@ -19,6 +19,7 @@ import { createPortal } from "react-dom";
 import { FIRM } from "@/lib/firm";
 import { HEROES } from "@/lib/heroes";
 import { MENUS, PRIMARY_LINKS, menuItemLine, type MenuKey } from "@/lib/nav";
+import { whyPaperUnderNav } from "@/lib/why-opener";
 
 const FIRM_ICONS: Record<string, LucideIcon> = {
   "/firm/why-fairview": Zap,
@@ -35,10 +36,6 @@ function navOnDark(pathname: string) {
   return pathname === "/firm/privacy" || pathname === "/firm/why-fairview";
 }
 
-function whyCineLeft() {
-  const cine = document.querySelector(".fv-why-cine");
-  return cine instanceof HTMLElement && cine.getBoundingClientRect().bottom <= 72;
-}
 
 type MobilePane = "root" | MenuKey;
 
@@ -90,7 +87,7 @@ export default function Navbar() {
   useEffect(() => {
     const update = () => {
       if (pathname === "/firm/why-fairview") {
-        const paper = whyCineLeft();
+        const paper = whyPaperUnderNav();
         setOnDark(!paper);
         setScrolled(paper);
         return;

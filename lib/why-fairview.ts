@@ -1,5 +1,6 @@
 /** Content for /firm/why-fairview — keep claims aligned with Form ADV / figures. */
 
+import { FIGURES, formatAsOf } from "@/lib/figures";
 import { currentCalendarYear } from "@/lib/firm";
 
 export type WhyFigure = {
@@ -27,9 +28,9 @@ export const WHY_FIGURES: WhyFigure[] = [
     label: "Founded in Marin County, California",
   },
   {
-    value: "$2.14B",
+    value: FIGURES.aum.value,
     label: "Client assets under management",
-    note: "As of Sept 30, 2026",
+    note: formatAsOf(FIGURES.aum.asOf),
   },
   {
     value: "100%",

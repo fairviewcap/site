@@ -12,6 +12,8 @@ const SPEED = 1.35;
 const SLOPE = 0.09;
 /** Share of the red line's swing that remains on the green line. */
 const GREEN_VOL = 0.36;
+/** Guidance switches itself on once, this long after the chart is in view. */
+const AUTO_ON_MS = 1500;
 
 function mixHex(a: string, b: string, t: number) {
   const n = (hex: string) => [
@@ -101,6 +103,8 @@ export default function WmHorizonSwitch() {
   const inViewRef = useRef(true);
   const pausedRef = useRef(false);
   const kickRef = useRef<() => void>(() => {});
+  /** Set once the visitor touches the switch, so we never override them. */
+  const touchedRef = useRef(false);
   const [on, setOn] = useState(false);
   const [playing, setPlaying] = useState(true);
 
@@ -108,6 +112,34 @@ export default function WmHorizonSwitch() {
     onRef.current = on;
     kickRef.current();
   }, [on]);
+
+  // Show the point without asking for a click: switch guidance on once,
+  // shortly after the chart is mostly in view. The switch stays for comparing.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    let timer = 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) {
+          window.clearTimeout(timer);
+          timer = 0;
+          return;
+        }
+        if (timer) return;
+        timer = window.setTimeout(() => {
+          io.disconnect();
+          if (!touchedRef.current) setOn(true);
+        }, AUTO_ON_MS);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(root);
+    return () => {
+      window.clearTimeout(timer);
+      io.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -350,7 +382,10 @@ export default function WmHorizonSwitch() {
           role="switch"
           aria-checked={on}
           aria-label="Fairview guidance"
-          onClick={() => setOn((v) => !v)}
+          onClick={() => {
+            touchedRef.current = true;
+            setOn((v) => !v);
+          }}
         >
           <span className="fv-wm-horizon-sw__knob" />
         </button>
