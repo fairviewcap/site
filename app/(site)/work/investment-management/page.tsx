@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContinueBar from "@/components/ContinueBar";
 import HeroPhoto from "@/components/HeroPhoto";
+import ImFocusField from "@/components/ImFocusField";
 import PageEnter from "@/components/PageEnter";
 import ReviewSpot from "@/components/review/ReviewSpot";
 import { FIRM } from "@/lib/firm";
@@ -27,7 +28,7 @@ const PICK_STEPS: { title: string; body: string }[] = [
   },
   {
     title: "Five-year projections",
-    body: "We prepare detailed five-year financial projections, which we continuously monitor and update. We seek to understand how the company will be competing and performing far into the future.",
+    body: "We prepare detailed five\u2011year financial projections, which we continuously monitor and update. We seek to understand how the company will be competing and performing far into the future.",
   },
   {
     title: "Direct research",
@@ -39,32 +40,41 @@ const PICK_STEPS: { title: string; body: string }[] = [
   },
 ];
 
-const PARTS: { title: string; body: string[] }[] = [
+const PARTS: {
+  title: string;
+  holds: string;
+  body: string;
+  variants?: { name: string; body: string }[];
+}[] = [
   {
-    title: "Equity portfolio implementation",
-    body: [
-      "Guided by our macro research and relative valuations, we form an investment view and strategic weightings for each of the eleven S&P 500 industry sectors, and many sub-sectors. We then identify and select only the best companies within each sector, based on long-term risk and return profile, for inclusion in our model portfolio.",
-    ],
+    title: "Equities",
+    holds: "Individual companies",
+    body: "Guided by our macro research and relative valuations, we form an investment view and strategic weightings for each of the eleven S&P 500 industry sectors, and many sub-sectors. We then identify and select only the best companies within each sector, based on long-term risk and return profile, for inclusion in our model portfolio.",
   },
   {
-    title: "Passive portfolio implementation",
-    body: [
-      "Fairview also provides passive portfolios consisting of low-cost, liquid ETFs that are actively developed based on our macro views and detailed assessment of all eleven sectors in the S&P 500.",
-      "Our Strategic Passive portfolio provides tactical exposure to each S&P 500 sector, with above-market weightings allocated to more attractive sectors and reduced exposure to less favorable sectors, based on relative valuation, earnings growth outlooks, cyclical, secular and defensive attributes, and broader themes.",
-      "Our Aggressive Passive portfolio has broad exposure to the S&P 500 as a base, with targeted exposure to sectors, themes and factors that are well positioned for near-term appreciation.",
+    title: "Passive portfolios",
+    holds: "Low-cost, liquid ETFs",
+    body: "Fairview also provides passive portfolios consisting of low-cost, liquid ETFs that are actively developed based on our macro views and detailed assessment of all eleven sectors in the S&P 500.",
+    variants: [
+      {
+        name: "Strategic Passive",
+        body: "Tactical exposure to each S&P 500 sector, with above-market weightings allocated to more attractive sectors and reduced exposure to less favorable sectors, based on relative valuation, earnings growth outlooks, cyclical, secular and defensive attributes, and broader themes.",
+      },
+      {
+        name: "Aggressive Passive",
+        body: "Broad exposure to the S&P 500 as a base, with targeted exposure to sectors, themes and factors that are well positioned for near-term appreciation.",
+      },
     ],
   },
   {
     title: "Special situations",
-    body: [
-      "For clients with concentrated wealth, we develop customized portfolios and plans for reducing wealth concentration, diversifying exposure and managing the tax impacts of low-basis assets.",
-    ],
+    holds: "Customized portfolio and plan",
+    body: "For clients with concentrated wealth, we develop customized portfolios and plans for reducing wealth concentration, diversifying exposure and managing the tax impacts of low-basis assets.",
   },
   {
-    title: "Fixed income and alternatives",
-    body: [
-      "Depending on client profile and objectives, allocations to fixed income, international equities and alternatives such as gold are added to enhance diversification and risk-adjusted portfolio composition.",
-    ],
+    title: "Fixed income & alternatives",
+    holds: "Bonds, international equities, alternatives",
+    body: "Depending on client profile and objectives, allocations to fixed income, international equities and alternatives such as gold are added to enhance diversification and risk-adjusted portfolio composition.",
   },
 ];
 
@@ -163,20 +173,14 @@ export default function InvestmentManagementPage() {
 
             <section
               className="fv-wm__section fv-wm__section--center fv-im-objective fv-im-block"
-              aria-labelledby="im-objective"
+              aria-label="Our investment objective"
             >
-              <p className="fv-im-block__idx fv-nums" aria-hidden>
-                01
-              </p>
-              <h2
-                id="im-objective"
-                className="fv-wm__section-title fv-wm__section-title--center"
-              >
-                Our investment objective
-              </h2>
               <p className="fv-im-objective__text">
-                Fairview&apos;s investment objective is to grow and preserve
-                capital by generating long-term compounded returns that exceed
+                <span className="fv-im-objective__lead">
+                  Fairview&apos;s investment objective is to grow and preserve
+                  capital
+                </span>{" "}
+                by generating long&#8209;term compounded returns that exceed
                 broad equity market averages, by participating in up markets and
                 outperforming in down markets. We seek to avoid permanent loss of
                 capital.
@@ -187,9 +191,6 @@ export default function InvestmentManagementPage() {
               className="fv-wm__section fv-wm__section--center fv-im-funnel fv-im-block"
               aria-labelledby="im-how"
             >
-              <p className="fv-im-block__idx fv-nums" aria-hidden>
-                02
-              </p>
               <h2
                 id="im-how"
                 className="fv-wm__section-title fv-wm__section-title--center"
@@ -223,9 +224,11 @@ export default function InvestmentManagementPage() {
                     with hard assets, pricing power and significant exports.
                   </p>
                 </div>
-                {/* Photo to come: the client passed on the cargo-ship image. */}
-                <figure className="fv-im-macro__media" aria-hidden>
-                  <div className="fv-im-macro__plane fv-im-macro__plane--placeholder" />
+                <figure className="fv-im-macro__media">
+                  <div className="fv-im-macro__plane">
+                    {/* Hand sits left of center: keep it in frame as the slot narrows. */}
+                    <HeroPhoto id="soil" variant="wide" objectPosition="30% 40%" />
+                  </div>
                 </figure>
               </div>
 
@@ -275,9 +278,6 @@ export default function InvestmentManagementPage() {
               className="fv-wm__section fv-wm__section--center fv-im-block"
               aria-labelledby="im-equity"
             >
-              <p className="fv-im-block__idx fv-nums" aria-hidden>
-                03
-              </p>
               <h2
                 id="im-equity"
                 className="fv-wm__section-title fv-wm__section-title--center"
@@ -291,32 +291,31 @@ export default function InvestmentManagementPage() {
                   and durable attributes.
                 </p>
               </div>
-              <ol className="fv-im-list">
+              <ImFocusField />
+              <ol className="fv-im-steps">
                 {PICK_STEPS.map((step) => (
-                  <li key={step.title} className="fv-im-list__row fv-im-list__row--plain">
-                    <span className="fv-im-list__title">{step.title}</span>
-                    <span className="fv-im-list__body">{step.body}</span>
+                  <li key={step.title} className="fv-im-steps__item">
+                    <h3 className="fv-im-steps__title">{step.title}</h3>
+                    <p className="fv-im-steps__body">{step.body}</p>
                   </li>
                 ))}
               </ol>
-              <p className="fv-im-test">
-                Every company in our model portfolio undergoes rigorous
-                underwriting and ultimately must pass our litmus test: will we
-                still want to own this business ten years from now?
+              <p className="fv-im-litmus">
+                <span className="fv-im-litmus__lead">
+                  Every company in our model portfolio undergoes rigorous
+                  underwriting and ultimately must pass our litmus test:
+                </span>{" "}
+                <span className="fv-im-litmus__question">
+                  Will we still want to own this business ten years from now?
+                </span>
               </p>
             </section>
 
             <section
-              className="fv-wm__section fv-wm__section--center fv-im-block"
+              className="fv-wm__section fv-im-block fv-im-sheet"
               aria-labelledby="im-impl"
             >
-              <p className="fv-im-block__idx fv-nums" aria-hidden>
-                04
-              </p>
-              <h2
-                id="im-impl"
-                className="fv-wm__section-title fv-wm__section-title--center"
-              >
+              <h2 id="im-impl" className="fv-wm__section-title">
                 Portfolio implementation
               </h2>
               <div className="fv-wm__prose">
@@ -327,26 +326,37 @@ export default function InvestmentManagementPage() {
                   assets.
                 </p>
               </div>
-              <ol className="fv-im-list fv-im-list--parts">
-                {PARTS.map((part, i) => (
-                  <li key={part.title} className="fv-im-list__row">
-                    <span className="fv-im-list__idx fv-nums" aria-hidden>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="fv-im-list__title">{part.title}</span>
-                    <span className="fv-im-list__paras">
-                      {part.body.map((para) => (
-                        <span key={para.slice(0, 24)} className="fv-im-list__body">
-                          {para}
-                        </span>
-                      ))}
-                    </span>
-                  </li>
+              {/* Apple-style spec rows: name and what it holds always show;
+                  the detail opens on tap. Native <details>, no JS. */}
+              <div className="fv-im-spec">
+                {PARTS.map((part) => (
+                  <details key={part.title} className="fv-im-spec__row">
+                    <summary className="fv-im-spec__key">
+                      <span className="fv-im-spec__name">{part.title}</span>
+                      <span className="fv-im-spec__holds">{part.holds}</span>
+                      <span className="fv-im-spec__toggle" aria-hidden />
+                    </summary>
+                    <div className="fv-im-spec__detail">
+                      <p className="fv-im-spec__body">{part.body}</p>
+                      {part.variants ? (
+                        <div className="fv-im-spec__variants">
+                          {part.variants.map((v) => (
+                            <div key={v.name} className="fv-im-spec__variant">
+                              <h3 className="fv-im-spec__variant-name">
+                                {v.name}
+                              </h3>
+                              <p className="fv-im-spec__body">{v.body}</p>
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  </details>
                 ))}
-              </ol>
-              <p className="fv-im-test">
+              </div>
+              <p className="fv-im-total">
                 Ultimately, all client portfolios are diversified and positioned
-                to generate attractive risk-adjusted returns over the long term.
+                to generate attractive risk&#8209;adjusted returns over the long term.
               </p>
             </section>
 
@@ -364,7 +374,7 @@ export default function InvestmentManagementPage() {
               </h2>
               <figure className="fv-im-impl__media">
               <div className="fv-wm-hero__plane">
-                <HeroPhoto id="zoom" imgClassName="fv-hero-photo" />
+                <HeroPhoto id="table" variant="wide" />
               </div>
             </figure>
               <div className="fv-wm__prose fv-im-impl__close">

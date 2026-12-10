@@ -13,6 +13,8 @@ export const HERO_IDS = [
   "piano",
   "redwoods",
   "sellbusiness",
+  "soil",
+  "table",
   "travel",
   "travel2",
   "zoom",
@@ -103,6 +105,18 @@ export const HEROES: Record<HeroId, HeroAsset> = {
     desktop: `${base}/fv-hero-sellbusiness-h.avif`,
     mobile: `${base}/fv-hero-sellbusiness-v.avif`,
     alt: "A business owner stands in her workshop, hands on hips, smiling.",
+  },
+  soil: {
+    id: "soil",
+    desktop: `${base}/fv-hero-soil-h.avif`,
+    mobile: `${base}/fv-hero-soil-v.avif`,
+    alt: "A weathered hand presses into freshly turned soil in a wide, furrowed field.",
+  },
+  table: {
+    id: "table",
+    desktop: `${base}/fv-hero-table-h.avif`,
+    mobile: `${base}/fv-hero-table-v.avif`,
+    alt: "A couple laughs together over coffee at a kitchen table by a bright window.",
   },
   travel: {
     id: "travel",

@@ -3,16 +3,11 @@ import Link from "next/link";
 import ContinueBar from "@/components/ContinueBar";
 import HeroPhoto from "@/components/HeroPhoto";
 import WhyFigures from "@/components/WhyFigures";
-import WhyKnowDots from "@/components/WhyKnowDots";
 import WhyOneFee from "@/components/WhyOneFee";
 import WhyCrisisRail from "@/components/WhyCrisisRail";
 import WhyOpener from "@/components/WhyOpener";
 import WhyTheme from "@/components/WhyTheme";
-import {
-  FIRM,
-  FIRM_ENTITY,
-  yearsSinceFoundedWords,
-} from "@/lib/firm";
+import { FIRM, FIRM_ENTITY } from "@/lib/firm";
 import type { HeroId } from "@/lib/heroes";
 import { whyTimeline } from "@/lib/why-fairview";
 
@@ -87,16 +82,20 @@ export default function WhyFairviewPage() {
               advice, and put clients first.
             </p>
             <p>
-              Over {yearsSinceFoundedWords()} years, as Fairview grew, the
-              offers came. Private equity firms and aggregators wanting to
-              buy us out. We turned those offers down. And just
-              last year, rather than cashing out to an outside buyer, we
-              helped our long-time team members become partners and buy
-              equity in the firm.
+              Over thirty years from our founding, Fairview has grown into a
+              firm of eighteen professionals managing more than two billion
+              dollars for over 250 clients. More recently the firm has evolved
+              to an independently owned advisory firm, believing this
+              structure best aligns the interests of clients and personnel.
             </p>
             <p>
-              Fairview is 100% independent and advisor-owned. And we
-              intend to keep it that way.
+              This was the dream I had at the firm&apos;s inception, and this
+              shared vision has allowed us to hire, manage and retain
+              like-minded partners, allowing them to share in the long-term
+              growth and prosperity of the business. Now just as in the past,
+              clients can hire us secure in the knowledge that our firm is 100%
+              independent and internally owned&mdash;and we intend to keep it
+              that way.
             </p>
             <p className="fv-why__signoff">
               Andrew F. Mathieson, Founder
@@ -118,8 +117,6 @@ export default function WhyFairviewPage() {
             <br />
             actually understand.
           </h2>
-
-          <WhyKnowDots />
 
           <div className="fv-why__prose">
             <p>

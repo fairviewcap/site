@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ReviewDock from "@/components/review/ReviewDock";
 import ReviewModal from "@/components/review/ReviewModal";
+import ScrollReveal from "@/components/ScrollReveal";
 import { ReviewProvider } from "@/components/review/ReviewProvider";
 
 /**
@@ -26,6 +27,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
           </div>
           <Footer />
         </div>
+        <ScrollReveal />
         <ReviewDock />
         <ReviewModal />
       </div>
