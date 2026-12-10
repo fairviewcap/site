@@ -368,6 +368,40 @@
   }
 }
 
+/* Phones and small tablets (where the tall photo shows): the sky up top holds
+   the quote in black instead of a dark scrim at the bottom. */
+@media (max-width: 767px) {
+  .fv-hero__quote--sky {
+    top: 0;
+    bottom: auto;
+    padding: clamp(1.1rem, 6vw, 1.6rem) clamp(1.1rem, 6vw, 1.5rem) 0;
+    color: #0a0a0a;
+    text-align: left;
+    background: none;
+  }
+
+  .fv-hero__quote--sky blockquote {
+    margin: 0;
+    max-width: 15rem;
+    /* Scales with the phone so the quote stays in the sky on small screens */
+    font-size: clamp(0.98rem, 5.1vw, 1.2rem);
+  }
+
+  .fv-hero__quote--sky figcaption {
+    justify-content: flex-start;
+    color: rgba(10, 10, 10, 0.62);
+  }
+
+  .fv-hero__quote--sky .fv-hero__quote-link {
+    color: #0a0a0a;
+    text-decoration-color: rgba(10, 10, 10, 0.4);
+  }
+
+  .fv-hero__quote--sky .fv-hero__quote-link:hover {
+    text-decoration-color: #0a0a0a;
+  }
+}
+
 .fv-hero__media > picture {
   position: absolute;
   inset: 0;
@@ -381,10 +415,11 @@
   height: 100%;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .fv-hero__media {
-    /* Near the source (~5:4) before going wide */
-    aspect-ratio: 5 / 4;
+    /* Change shape where the photo switches to the wide version (768px),
+       so the tall photo is never squeezed into a landscape frame */
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -2894,9 +2929,11 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   border-radius: var(--fv-radius-media);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .fv-why__media--full .fv-why__media-plane {
-    aspect-ratio: 5 / 4;
+    /* Change shape where the photo switches to the wide version (768px),
+       so the tall photo is never squeezed into a landscape frame */
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -3888,9 +3925,11 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   height: 100%;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .fv-community-hero__plane {
-    aspect-ratio: 5 / 4;
+    /* Change shape where the photo switches to the wide version (768px),
+       so the tall photo is never squeezed into a landscape frame */
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -4121,9 +4160,11 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   height: 100%;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .fv-tech-hero__plane {
-    aspect-ratio: 5 / 4;
+    /* Change shape where the photo switches to the wide version (768px),
+       so the tall photo is never squeezed into a landscape frame */
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -4551,9 +4592,11 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   height: 100%;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .fv-wm-hero__plane {
-    aspect-ratio: 5 / 4;
+    /* Change shape where the photo switches to the wide version (768px),
+       so the tall photo is never squeezed into a landscape frame */
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -5915,9 +5958,11 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   height: 100%;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .fv-im-macro__plane {
-    aspect-ratio: 5 / 4;
+    /* Change shape where the photo switches to the wide version (768px),
+       so the tall photo is never squeezed into a landscape frame */
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -6922,72 +6967,156 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   }
 }
 
-/* Life horizon — hero-scale plane + question pill overlay */
-.fv-wm-horizon {
+/* Life events: every question visible at once (chips on phones, a list
+   beside the photo on desktop); the photo follows the active question. */
+.fv-wm-life {
+  --fv-wm-life-ink: #3a7d5c;
+  display: grid;
+  gap: 1rem;
   width: 100%;
-  max-width: var(--fv-content-max);
-  margin: 1.25rem auto 0;
+  max-width: 60rem;
+  margin: 0 auto;
   align-self: center;
+  text-align: left;
 }
 
-.fv-wm-horizon__media {
-  margin: 0;
+/* Phones: the side wrapper dissolves so the order reads heading, chips,
+   photo, closing copy. */
+.fv-wm-life__side {
+  display: contents;
 }
 
-.fv-wm-horizon__plane {
+.fv-wm-life__head {
+  order: 0;
+}
+
+.fv-wm-life__list {
+  order: 1;
+}
+
+.fv-wm-life__media {
+  order: 2;
+}
+
+.fv-wm-life__after {
+  order: 3;
+}
+
+.fv-wm-life__list {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 calc(-1 * var(--fv-page-x));
+  padding: 0.15rem var(--fv-page-x) 0.35rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fv-wm-life__list::-webkit-scrollbar {
+  display: none;
+}
+
+.fv-wm-life__item {
+  flex: none;
+}
+
+.fv-wm-life__q {
   position: relative;
-  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--fv-rule-strong);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--fv-muted);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.fv-wm-life__q.is-on {
+  color: var(--fv-bg);
+  background: var(--fv-fg);
+  border-color: var(--fv-fg);
+}
+
+.fv-wm-life__q:focus-visible {
+  outline: 2px solid var(--fv-wm-life-ink);
+  outline-offset: 2px;
+}
+
+/* Closing copy under the questions (under the photo on phones) */
+.fv-wm-life__after {
+  margin-top: 0.5rem;
+  text-align: left;
+}
+
+.fv-wm-life__after .fv-wm__prose {
+  margin: 0;
+  max-width: none;
+  text-align: left;
+}
+
+.fv-wm-life__after .fv-wm__cta {
+  margin-top: 1.25rem;
+}
+
+/* Thin timer showing when the next question comes up */
+.fv-wm-life__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: color-mix(in srgb, var(--fv-bg) 55%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.fv-wm-life__progress.is-running {
+  animation: fv-wm-life-x var(--fv-wm-life-hold, 3600ms) linear forwards;
+}
+
+@keyframes fv-wm-life-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fv-wm-life-y {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.fv-wm-life__media {
+  position: relative;
+  margin: 0;
   aspect-ratio: 4 / 5;
+  overflow: hidden;
   border-radius: var(--fv-radius-media);
   background: #333a2f;
 }
 
-.fv-wm-horizon__clip {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-}
-
-@media (min-width: 640px) {
-  .fv-wm-horizon__plane {
-    aspect-ratio: 5 / 4;
-  }
-}
-
-@media (min-width: 900px) {
-  .fv-wm-horizon__plane {
-    aspect-ratio: 16 / 10;
-  }
-}
-
-@media (min-width: 1200px) {
-  .fv-wm-horizon__plane {
-    aspect-ratio: 2 / 1;
-    min-height: 22rem;
-  }
-}
-
-.fv-wm-horizon__fill {
+.fv-wm-life__fill {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.55s ease;
+  transition: opacity 600ms ease;
 }
 
-.fv-wm-horizon__fill.is-on {
+.fv-wm-life__fill.is-on {
   opacity: 1;
 }
 
-.fv-wm-horizon__fill picture {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.fv-wm-horizon__photo {
+.fv-wm-life__photo {
   display: block;
   width: 100%;
   height: 100%;
@@ -6995,82 +7124,11 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   object-position: center;
 }
 
-.fv-wm-horizon__pill {
+.fv-wm-life__toggle {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  max-width: min(36rem, calc(100% - 5.5rem));
-  min-height: 2.75rem;
-  padding: 0.35rem 0.15rem;
-  background: none;
-  border: 0;
-  box-shadow: none;
-}
-
-.fv-wm-horizon__index {
-  flex: none;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.2rem;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: #49cc8a;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
-}
-
-.fv-wm-horizon__index-sep {
-  opacity: 0.55;
-}
-
-.fv-wm-horizon__stage {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  min-height: 1.3em;
-}
-
-.fv-wm-horizon__question {
-  margin: 0;
-  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
-  font-size: clamp(1.35rem, 2.4vw, 1.6rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  color: #fff;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  transform: translateY(0.25rem);
-  transition:
-    opacity 0.36s ease,
-    transform 0.36s ease;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.fv-wm-horizon__question.is-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.fv-wm-horizon__controls {
-  position: absolute;
-  right: 0.9rem;
-  bottom: 0.9rem;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.fv-wm-horizon__toggle {
-  position: relative;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 2.35rem;
@@ -7087,56 +7145,148 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   transition: background-color 160ms ease;
 }
 
-.fv-wm-horizon__toggle:hover {
+.fv-wm-life__toggle:hover {
   background: color-mix(in srgb, #000 58%, transparent);
 }
 
-.fv-wm-horizon__toggle:focus-visible {
+.fv-wm-life__toggle:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
-.fv-wm-horizon__toggle .fv-play-icon {
+.fv-wm-life__toggle .fv-play-icon {
   width: 0.82rem;
   height: 0.82rem;
 }
 
-.fv-wm-horizon__chevron {
-  display: block;
-  width: 0.95rem;
-  height: 0.95rem;
-}
+/* Desktop: the questions become a list beside a portrait photo */
+@media (min-width: 900px) {
+  /* Headline and subhead start at the photo's left edge; the questions,
+     closing copy and button share one edge past the photo, centred against
+     its height. Columns hug their content so the block sits centred. */
+  .fv-wm-life {
+    grid-template-columns: minmax(0, 29rem) auto;
+    grid-template-areas:
+      "head head"
+      "media side";
+    justify-content: center;
+    column-gap: 3rem;
+    row-gap: 0.75rem;
+  }
 
-@media (max-width: 519px) {
-  .fv-wm-horizon__pill {
-    top: 0.75rem;
-    left: 0.75rem;
-    max-width: calc(100% - 1.5rem);
-    align-items: flex-start;
+  /* As wide as the photo, so the headline and subhead stack over it */
+  .fv-wm-life__head {
+    grid-area: head;
+    max-width: 29rem;
+  }
+
+  .fv-wm-life__head .fv-wm__section-title,
+  .fv-wm-life__head .fv-wm__domains-lede {
+    text-wrap: balance;
+  }
+
+  .fv-wm-life__head .fv-wm__section-title,
+  .fv-wm-life__head .fv-wm__domains-lede {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+
+  .fv-wm-life__head .fv-wm__domains-lede {
+    margin-bottom: 1.75rem;
+  }
+
+  .fv-wm-life__side {
+    grid-area: side;
+    display: flex;
     flex-direction: column;
-    gap: 0.3rem;
-    padding: 0.75rem 0.9rem;
+    justify-content: center;
+    gap: 1.5rem;
   }
 
-  .fv-wm-horizon__question {
+  .fv-wm-life__media {
+    grid-area: media;
+  }
+
+  .fv-wm-life__list {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .fv-wm-life__after {
+    margin-top: 0;
+    max-width: 24rem;
+    padding-left: 1.15rem;
+  }
+
+  .fv-wm-life__q {
+    display: block;
+    width: 100%;
+    padding: 0.35rem 0 0.35rem 1.15rem;
+    border: 0;
+    border-radius: 0;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-align: left;
     white-space: normal;
+    color: color-mix(in srgb, var(--fv-fg) 30%, transparent);
+    background: none;
   }
 
-  .fv-wm-horizon__controls {
-    right: 0.75rem;
-    bottom: 0.75rem;
+  .fv-wm-life__q:hover {
+    color: color-mix(in srgb, var(--fv-fg) 65%, transparent);
+  }
+
+  .fv-wm-life__q.is-on {
+    color: var(--fv-fg);
+    background: none;
+  }
+
+  /* Faint rail on the active line, filled in green as the timer runs */
+  .fv-wm-life__q.is-on::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 2px;
+    background: color-mix(in srgb, var(--fv-fg) 12%, transparent);
+  }
+
+  .fv-wm-life__progress {
+    top: 0.35rem;
+    right: auto;
+    bottom: 0.35rem;
+    width: 2px;
+    height: auto;
+    background: var(--fv-wm-life-ink);
+    transform: scaleY(0);
+    transform-origin: center top;
+  }
+
+  .fv-wm-life__progress.is-running {
+    animation-name: fv-wm-life-y;
+  }
+
+  /* Paused or chosen: show the rail fully drawn */
+  .fv-wm-life__progress:not(.is-running) {
+    transform: scaleY(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fv-wm-horizon__question {
-    opacity: 1;
-    transform: none;
+  .fv-wm-life__fill,
+  .fv-wm-life__q {
     transition: none;
   }
 
-  .fv-wm-horizon__fill {
-    transition: none;
+  .fv-wm-life__progress {
+    display: none;
   }
 }
 
@@ -12530,5 +12680,146 @@ html.fv-review-on {
   .fv-im-objective .fv-im-objective__text {
     background: none;
     color: CanvasText;
+  }
+}
+
+/* Page heroes match the home photo's width: the content column, inside the
+   page padding, so there is white space either side on wide screens. */
+.fv-wm-hero__media,
+.fv-community-hero__media,
+.fv-tech-hero__media {
+  max-width: calc(var(--fv-content-max) - 2 * var(--fv-page-x));
+  margin-inline: auto;
+}
+
+/* Wealth Management: one even, generous gap between sections. Each section
+   carries some inner padding of its own (--fv-wm-inset), so the margin is the
+   target gap minus that, which keeps the space you see the same everywhere. */
+.fv-wm-page {
+  --fv-wm-gap: 6.5rem;
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page {
+    --fv-wm-gap: 9rem;
+  }
+}
+
+.fv-wm-page .fv-wm > .fv-wm__section,
+.fv-wm-page .fv-wm > .fv-continue {
+  --fv-wm-inset: 0px;
+  margin-top: calc(var(--fv-wm-gap) - var(--fv-wm-inset));
+}
+
+.fv-wm-page .fv-wm > .fv-wm__section--first {
+  --fv-wm-inset: 48px;
+}
+
+.fv-wm-page .fv-wm > .fv-wm__section--domains + .fv-wm__section {
+  --fv-wm-inset: 96px;
+}
+
+.fv-wm-page .fv-wm > .fv-wm__section--mc + .fv-wm__section {
+  --fv-wm-inset: 36px;
+}
+
+.fv-wm-page .fv-wm > .fv-wm-reach {
+  --fv-wm-inset: 24px;
+}
+
+.fv-wm-page .fv-wm > .fv-wm__section--close {
+  --fv-wm-inset: 4px;
+}
+
+.fv-wm-page .fv-wm > .fv-continue {
+  --fv-wm-inset: 29px;
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm > .fv-wm__section--first {
+    --fv-wm-inset: 64px;
+  }
+
+  .fv-wm-page .fv-wm > .fv-wm__section--domains + .fv-wm__section {
+    --fv-wm-inset: 113px;
+  }
+
+  .fv-wm-page .fv-wm > .fv-wm-reach {
+    --fv-wm-inset: 0px;
+  }
+}
+
+/* Wealth Management: one frame for every side-by-side section (Monte Carlo,
+   meeting, closing). Same width as the hero photo, two equal columns, the
+   visual always on the left and the text always starting on the same line to
+   its right. Stacked sections stay centred. */
+@media (min-width: 900px) {
+  .fv-wm-page {
+    --fv-wm-frame: calc(var(--fv-content-max) - 2 * var(--fv-page-x));
+    --fv-wm-frame-gap: 3rem;
+  }
+
+  .fv-wm-page .fv-wm-mc-split,
+  .fv-wm-page .fv-wm-reach,
+  .fv-wm-page .fv-wm-life {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--fv-wm-frame-gap);
+    justify-content: stretch;
+    width: 100%;
+    max-width: var(--fv-wm-frame);
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+  }
+
+  /* Monte Carlo: chart to the left, copy to the right */
+  .fv-wm-page .fv-wm-mc-split > :not(.fv-wm-mc-split__copy) {
+    order: -1;
+    min-width: 0;
+  }
+
+  .fv-wm-page .fv-wm-mc-split__copy {
+    max-width: 26rem;
+  }
+
+  /* Meeting: phone centred in the visual column */
+  .fv-wm-page .fv-wm-reach__media {
+    justify-content: center;
+  }
+
+  .fv-wm-page .fv-wm-reach__copy {
+    max-width: 26rem;
+  }
+
+  /* Closing: headline as wide as the photo column */
+  .fv-wm-page .fv-wm-life__head {
+    max-width: calc((var(--fv-wm-frame) - var(--fv-wm-frame-gap)) / 2);
+  }
+
+  /* Question text starts on the column line; the timer rail sits in the gap */
+  .fv-wm-page .fv-wm-life__q {
+    padding-left: 0;
+  }
+
+  .fv-wm-page .fv-wm-life__q.is-on::before,
+  .fv-wm-page .fv-wm-life__progress {
+    left: -1.15rem;
+  }
+
+  .fv-wm-page .fv-wm-life__after {
+    padding-left: 0;
+    max-width: 26rem;
+  }
+}
+
+/* A centred section's paragraph can opt back into centring */
+.fv-wm__section--center .fv-wm__prose.fv-wm__prose--center {
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  /* Meeting text starts on the column line instead of centring in it */
+  .fv-wm-page .fv-wm-reach {
+    justify-items: stretch;
   }
 }

@@ -4,6 +4,7 @@ import TeamMeta from "@/components/TeamMeta";
 import type { TeamMember } from "@/lib/team/types";
 import TeamRailScroll from "@/components/TeamRailScroll";
 import TeamVideoReel from "@/components/TeamVideoReel";
+import { TEAM_VIDEO_ENABLED } from "@/lib/team/features";
 
 /** First faces on the rail. Not labeled. */
 const RAIL_LEAD = [
@@ -35,7 +36,9 @@ export default async function TeamRail() {
   const members = orderRail(
     await listMembers({ publishedOnly: true, railOnly: true }),
   );
-  const clips = await listMembers({ publishedOnly: true, withVideo: true });
+  const clips = TEAM_VIDEO_ENABLED
+    ? await listMembers({ publishedOnly: true, withVideo: true })
+    : [];
 
   if (members.length === 0) return null;
 

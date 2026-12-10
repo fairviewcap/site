@@ -290,7 +290,7 @@ export default function WealthManagementPage() {
               >
                 If it affects your financial life, we advise on it.
               </h2>
-              <div className="fv-wm__prose">
+              <div className="fv-wm__prose fv-wm__prose--center">
                 <p>
                   Real estate, a concentrated business stake, a current 401(k),
                   private holdings, or a vineyard: if you own assets outside of
@@ -329,29 +329,36 @@ export default function WealthManagementPage() {
               className="fv-wm__section fv-wm__section--close fv-wm__section--center"
               aria-labelledby="wm-path"
             >
-              <h2
-                id="wm-path"
-                className="fv-wm__section-title fv-wm__section-title--center"
+              {/* Headline lines up with the photo's left edge on desktop; the
+                  paragraph and button sit under the questions. */}
+              <WmLifeHorizon
+                heading={
+                  <>
+                    <h2
+                      id="wm-path"
+                      className="fv-wm__section-title fv-wm__section-title--center"
+                    >
+                      Life doesn&apos;t happen in a straight line.
+                    </h2>
+                    <p className="fv-wm__domains-lede fv-wm__domains-lede--center">
+                      We build plans resilient enough for both your ambitions
+                      and the unexpected.
+                    </p>
+                  </>
+                }
               >
-                Life doesn&apos;t happen in a straight line.
-              </h2>
-              <p className="fv-wm__domains-lede fv-wm__domains-lede--center">
-                We build plans resilient enough for both your ambitions and the
-                unexpected.
-              </p>
-
-              <WmLifeHorizon />
-
-              <div className="fv-wm__prose fv-wm__prose--follow">
-                <p>
-                  Cash flow needs this year. Estate planning the next. A business
-                  sale, a move, or a child stepping into the family business.
-                  Whatever changes, your plan adapts with it. And so do we.
-                </p>
-              </div>
-              <Link href={FIRM.contactHref} className="fv-wm__cta">
-                Let&apos;s talk
-              </Link>
+                <div className="fv-wm__prose">
+                  <p>
+                    Cash flow needs this year. Estate planning the next. A
+                    business sale, a move, or a child stepping into the family
+                    business. Whatever changes, your plan adapts with it. And so
+                    do we.
+                  </p>
+                </div>
+                <Link href={FIRM.contactHref} className="fv-wm__cta">
+                  Let&apos;s talk
+                </Link>
+              </WmLifeHorizon>
             </section>
 
             <ContinueBar

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import TeamBioVideo from "@/components/TeamBioVideo";
+import { TEAM_VIDEO_ENABLED } from "@/lib/team/features";
 import TeamMeta from "@/components/TeamMeta";
 import { getMemberBySlug, listMembers } from "@/lib/team/store";
 import {
@@ -58,7 +59,7 @@ export default async function TeamMemberPage({ params }: Props) {
       </Link>
 
       <article className="fv-team-bio">
-        {member.videoUrl ? (
+        {TEAM_VIDEO_ENABLED && member.videoUrl ? (
           <TeamBioVideo
             name={member.name}
             image={member.image}

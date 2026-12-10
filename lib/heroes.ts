@@ -9,6 +9,7 @@ export const HERO_IDS = [
   "firsthome",
   "fundgrandkids",
   "grandma",
+  "kiss",
   "hospital",
   "piano",
   "redwoods",
@@ -81,6 +82,12 @@ export const HEROES: Record<HeroId, HeroAsset> = {
     desktop: `${base}/fv-hero-grandma-h.avif`,
     mobile: `${base}/fv-hero-grandma-v.avif`,
     alt: "A grandmother leans in close, telling a story to rapt grandchildren.",
+  },
+  kiss: {
+    id: "kiss",
+    desktop: `${base}/fv-hero-kiss-h.avif`,
+    mobile: `${base}/fv-hero-kiss-v.avif`,
+    alt: "A grandmother blows a kiss, and her grandchildren copy her.",
   },
   hospital: {
     id: "hospital",

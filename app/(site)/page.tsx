@@ -58,12 +58,16 @@ export default function Home() {
                 as of Sept&nbsp;30,&nbsp;2026
               </dd>
             </div>
+            {/* PLACEHOLDER: replaces "100% independent and internally owned",
+                which Andrew's quote below already says. Client to supply a
+                third fact (e.g. advisors, average client tenure) and Marcia to
+                approve it before launch. */}
             <div className="fv-hero__proof-item">
-              <dt className="fv-hero__proof-value fv-nums">100%</dt>
+              <dt className="fv-hero__proof-value fv-nums">00</dt>
               <dd className="fv-hero__proof-label">
-                Independent and
+                Placeholder metric,
                 <br />
-                internally owned
+                client to supply
               </dd>
             </div>
           </dl>
@@ -71,18 +75,18 @@ export default function Home() {
 
         <div className="fv-hero__media" data-enter="3">
           <ReviewSpot id="photography" />
-          <HeroPhoto id="grandma" priority imgClassName="fv-hero__img" />
+          <HeroPhoto id="kiss" priority imgClassName="fv-hero__img" />
           {/* Pull line from Andrew's updated founder letter (first draft, Dec 2026).
               Placeholder until the letter is final; the Why Fairview page still
               shows the previous letter. */}
-          <figure className="fv-hero__quote">
+          <figure className="fv-hero__quote fv-hero__quote--sky">
             <blockquote>
               &ldquo;Our firm is 100% independent and internally owned, and we
               intend to keep it that way.&rdquo;
             </blockquote>
             <figcaption>
               Andrew F. Mathieson, Founder
-              <Link href="/firm/why-fairview" className="fv-hero__quote-link">
+              <Link href="/firm/why-fairview#letter" className="fv-hero__quote-link">
                 Read his letter&nbsp;&rarr;
               </Link>
             </figcaption>
@@ -100,10 +104,6 @@ export default function Home() {
                 prompt: "Why we started this in 1995",
               },
               {
-                href: "/firm/fees",
-                prompt: "What you pay, in plain numbers",
-              },
-              {
                 href: "/work/wealth-management",
                 prompt: "Planning: taxes, estates, the whole picture",
               },
@@ -112,8 +112,8 @@ export default function Home() {
                 prompt: "Investing: we pick the stocks ourselves",
               },
               {
-                href: "/team",
-                prompt: "Who picks up",
+                href: "/firm/fees",
+                prompt: "What you pay, in plain numbers",
               },
               {
                 href: FIRM.contactHref,
