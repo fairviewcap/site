@@ -35,6 +35,8 @@
   /* Matte shell — warm grey, hairline. */
   --fv-shell: rgba(255, 255, 255, 0.88);
   --fv-shell-border: rgba(20, 20, 20, 0.08);
+  /* Warm sand: the site's colour for people (team, meetings) */
+  --fv-warm: color-mix(in srgb, #c89b6d 13%, var(--fv-bg));
   --background: var(--fv-bg);
   --foreground: var(--fv-fg);
 }
@@ -12718,15 +12720,28 @@ html.fv-review-on {
 }
 
 .fv-wm-page .fv-wm > .fv-wm__section--domains + .fv-wm__section {
-  --fv-wm-inset: 96px;
+  /* Extra room: the carousel arrows read as part of the gap */
+  --fv-wm-inset: -48px;
+}
+
+/* Measured from the one-plan picker's "One plan" caption */
+.fv-wm-page .fv-wm > .fv-wm__section--center + .fv-wm__section--mc {
+  --fv-wm-inset: -12px;
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm > .fv-wm__section--center + .fv-wm__section--mc {
+    --fv-wm-inset: 38px;
+  }
 }
 
 .fv-wm-page .fv-wm > .fv-wm__section--mc + .fv-wm__section {
-  --fv-wm-inset: 36px;
+  /* Extra room: the chart's small footnote reads as part of the gap */
+  --fv-wm-inset: -12px;
 }
 
 .fv-wm-page .fv-wm > .fv-wm-reach {
-  --fv-wm-inset: 24px;
+  --fv-wm-inset: 0px;
 }
 
 .fv-wm-page .fv-wm > .fv-wm__section--close {
@@ -12743,7 +12758,7 @@ html.fv-review-on {
   }
 
   .fv-wm-page .fv-wm > .fv-wm__section--domains + .fv-wm__section {
-    --fv-wm-inset: 113px;
+    --fv-wm-inset: -48px;
   }
 
   .fv-wm-page .fv-wm > .fv-wm-reach {
@@ -12824,4 +12839,250 @@ html.fv-review-on {
   .fv-wm-page .fv-wm-reach {
     justify-items: stretch;
   }
+}
+
+/* Wealth Management: soft backgrounds, used sparingly.
+   1. The three parts sit in one panel, split by hairlines, so they read as
+      one plan in three parts rather than three products.
+   2. The meeting section sits on a warm full-width band, the page's one
+      human pause between the technical sections. */
+.fv-wm-page {
+  --fv-wm-panel: color-mix(in srgb, var(--fv-sage) 11%, var(--fv-bg));
+  --fv-wm-warm: var(--fv-warm);
+}
+
+/* The one picture above the three parts */
+.fv-wm-page .fv-wm__lead-visual {
+  margin: 0 auto 2.5rem;
+  width: 100%;
+  max-width: 15rem;
+}
+
+.fv-wm-page .fv-wm__lead-plane {
+  position: relative;
+  aspect-ratio: 12 / 7;
+  overflow: hidden;
+  background: var(--fv-wm-panel);
+  border-radius: var(--fv-radius-media);
+}
+
+/* The three parts: numbers and words only, split by hairlines */
+.fv-wm-page .fv-wm__pillars {
+  max-width: calc(var(--fv-content-max) - 2 * var(--fv-page-x));
+  gap: 0;
+  margin-top: 3rem;
+}
+
+.fv-wm-page .fv-wm__pillar {
+  padding: 1.75rem 0;
+}
+
+.fv-wm-page .fv-wm__pillar + .fv-wm__pillar {
+  border-top: 1px solid var(--fv-rule);
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm__lead-visual {
+    max-width: 20rem;
+    margin-bottom: 3rem;
+  }
+
+  .fv-wm-page .fv-wm__pillars {
+    grid-template-rows: auto;
+    column-gap: 0;
+    margin-top: 3.5rem;
+  }
+
+  .fv-wm-page .fv-wm__pillar {
+    grid-template-rows: auto;
+    grid-row: auto;
+    padding: 0.25rem 2.25rem;
+  }
+
+  .fv-wm-page .fv-wm__pillar + .fv-wm__pillar {
+    border-top: 0;
+    border-left: 1px solid var(--fv-rule);
+  }
+}
+
+.fv-wm-page .fv-wm > .fv-wm-reach {
+  position: relative;
+  isolation: isolate;
+  padding-block: 4.5rem;
+}
+
+.fv-wm-page .fv-wm > .fv-wm-reach::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: var(--fv-wm-warm);
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm > .fv-wm-reach {
+    padding-block: 6rem;
+  }
+}
+
+/* Phones: give the meeting video its column's full width (it was collapsing to zero) */
+.fv-wm-page .fv-wm-reach__media {
+  width: 100%;
+}
+
+/* Wealth Management: even gap after the three parts (the next headline sits
+   24px into its section; phones also carry the last column's padding) */
+.fv-wm-page .fv-wm > .fv-wm__section--first + .fv-wm__section {
+  --fv-wm-inset: 52px;
+}
+
+.fv-wm-page .fv-wm__pillar:first-child {
+  padding-top: 0;
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm > .fv-wm__section--first + .fv-wm__section {
+    --fv-wm-inset: 28px;
+  }
+
+  .fv-wm-page .fv-wm__pillar:first-child {
+    padding-top: 0.25rem;
+  }
+}
+
+/* Home: the Start here arrow in the logo green */
+.fv-home-dir .fv-continue__mark {
+  color: var(--fv-logo-green);
+}
+
+/* Wealth Management: number and title share the body text's left edge */
+.fv-wm-page .fv-wm__pillar .fv-wm__pillar-index,
+.fv-wm-page .fv-wm__pillar .fv-wm__pillar-title {
+  text-align: left;
+}
+
+/* Page eyebrows in Fairview green, matching the home page. A shade of the logo
+   green dark enough to read at 10-11px (4.6:1 on the page background). */
+:root {
+  --fv-eyebrow-green: #0a7d4d;
+}
+
+.fv-wm__eyebrow,
+.fv-tech__eyebrow,
+.fv-contact__eyebrow,
+.fv-answers__eyebrow,
+.fv-team__eyebrow,
+.fv-team-bio__eyebrow,
+.fv-essay__eyebrow,
+.fv-policy__eyebrow,
+.fv-privacy__eyebrow,
+.fv-portals__eyebrow {
+  color: var(--fv-eyebrow-green);
+}
+
+/* Investment Management: a green section eyebrow above each statement headline */
+.fv-im-page .fv-im-kicker {
+  margin: 0 0 0.85rem;
+}
+
+.fv-im-page .fv-wm__section--center > .fv-im-kicker {
+  text-align: center;
+}
+
+/* Investment Management: the soil photo is a pause, not a banner. Smaller
+   than the closing photo so the theme cards carry the process section. */
+.fv-im-page .fv-im-macro__media {
+  width: min(calc(100vw - 2 * var(--fv-page-x)), 15rem);
+  margin: 2.25rem auto 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .fv-im-page .fv-im-macro__media {
+    width: min(calc(100vw - 2 * var(--fv-page-x)), 40rem);
+  }
+
+  .fv-im-page .fv-im-macro__plane {
+    aspect-ratio: 2 / 1;
+    min-height: 0;
+  }
+}
+
+/* Investment Management: the same even spacing as Wealth Management. One gap
+   between sections, measured from what you see; --fv-im-inset takes off any
+   room a section already carries inside its own box. */
+.fv-im-page {
+  --fv-wm-gap: 6.5rem;
+}
+
+@media (min-width: 900px) {
+  .fv-im-page {
+    --fv-wm-gap: 9rem;
+  }
+}
+
+.fv-im-page .fv-wm > .fv-wm__section,
+.fv-im-page .fv-wm > .fv-continue {
+  --fv-im-inset: 0px;
+  margin-top: calc(var(--fv-wm-gap) - var(--fv-im-inset));
+}
+
+@media (min-width: 900px) {
+  .fv-im-page .fv-wm > .fv-wm__section--first {
+    --fv-im-inset: 64px;
+  }
+
+  .fv-im-page .fv-wm > .fv-im-objective {
+    --fv-im-inset: 8px;
+  }
+
+  .fv-im-page .fv-wm > .fv-continue {
+    --fv-im-inset: 29px;
+  }
+}
+
+/* Phones: the same three trims, sized for the phone gap */
+@media (max-width: 899px) {
+  .fv-im-page .fv-wm > .fv-wm__section--first {
+    --fv-im-inset: 48px;
+  }
+
+  .fv-im-page .fv-wm > .fv-im-objective {
+    --fv-im-inset: 8px;
+  }
+
+  .fv-im-page .fv-wm > .fv-continue {
+    --fv-im-inset: 29px;
+  }
+}
+
+/* Investment Management: "Then we fit it to you" on the deep Fairview green
+   from the Why Fairview opening, with the same faint dot texture. The colour
+   variables flip inside the card so text, rules and toggles all turn light.
+   Contrast on #303d37: off-white 10:1, body 6.5:1, mint labels 7.5:1. */
+.fv-im-page .fv-wm__section.fv-im-sheet {
+  --fv-fg: #f2f1ef;
+  --fv-muted: rgba(242, 241, 239, 0.74);
+  --fv-lede-color: rgba(242, 241, 239, 0.86);
+  --fv-green: #8ee4b8;
+  --fv-eyebrow-green: #8ee4b8;
+  --fv-rule: rgba(242, 241, 239, 0.16);
+  --fv-rule-strong: rgba(242, 241, 239, 0.3);
+  color: var(--fv-fg);
+  background-color: #303d37;
+  background-image: radial-gradient(
+    circle,
+    rgba(242, 241, 239, 0.07) 0.55px,
+    transparent 0.7px
+  );
+  background-size: 8px 8px;
+}
+
+.fv-im-page .fv-im-sheet .fv-wm__section-title,
+.fv-im-page .fv-im-sheet .fv-wm__prose,
+.fv-im-page .fv-im-sheet .fv-wm__prose p {
+  color: inherit;
+}
+
+.fv-im-page .fv-im-sheet .fv-wm__prose p {
+  color: var(--fv-lede-color);
 }

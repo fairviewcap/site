@@ -159,7 +159,7 @@ export default function InvestmentManagementPage() {
                 </h2>
                 <p>
                   Our research team is composed of three analysts, two of them
-                  CFA charterholders, with [XX] years of combined investing
+                  CFA charterholders, with 65 years of combined investing
                   experience. They read the filings, build the models and meet
                   management themselves.
                 </p>
@@ -191,11 +191,12 @@ export default function InvestmentManagementPage() {
               className="fv-wm__section fv-wm__section--center fv-im-funnel fv-im-block"
               aria-labelledby="im-how"
             >
+              <p className="fv-wm__eyebrow fv-im-kicker">Our process</p>
               <h2
                 id="im-how"
                 className="fv-wm__section-title fv-wm__section-title--center"
               >
-                Our process
+                We start with the world, then narrow to companies.
               </h2>
 
               <div className="fv-im-stage" aria-labelledby="im-stage-economy">
@@ -278,11 +279,14 @@ export default function InvestmentManagementPage() {
               className="fv-wm__section fv-wm__section--center fv-im-block"
               aria-labelledby="im-equity"
             >
+              <p className="fv-wm__eyebrow fv-im-kicker">Our core equity strategy</p>
               <h2
                 id="im-equity"
                 className="fv-wm__section-title fv-wm__section-title--center"
               >
-                Our core equity strategy
+                Many companies considered.
+                <br />
+                25 to 30 owned.
               </h2>
               <div className="fv-wm__prose">
                 <p>
@@ -315,8 +319,9 @@ export default function InvestmentManagementPage() {
               className="fv-wm__section fv-im-block fv-im-sheet"
               aria-labelledby="im-impl"
             >
+              <p className="fv-wm__eyebrow fv-im-kicker">Portfolio implementation</p>
               <h2 id="im-impl" className="fv-wm__section-title">
-                Portfolio implementation
+                Then we fit it to you.
               </h2>
               <div className="fv-wm__prose">
                 <p>

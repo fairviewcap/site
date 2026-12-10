@@ -150,6 +150,13 @@ export default function WealthManagementPage() {
               aria-labelledby="wm-pillars"
               data-enter="4"
             >
+              {/* One picture above the three parts: they work as one plan */}
+              <figure className="fv-wm__lead-visual" aria-hidden>
+                <div className="fv-wm__lead-plane">
+                  <WmPillarVisual id="world" className="fv-wm__pillar-svg" />
+                </div>
+              </figure>
+
               <h2
                 id="wm-pillars"
                 className="fv-wm__section-title fv-wm__section-title--center"
@@ -157,21 +164,13 @@ export default function WealthManagementPage() {
                 A balance sheet is a snapshot. We turn it into a plan.
               </h2>
               <p className="fv-wm__domains-lede fv-wm__domains-lede--center">
-                Planning, portfolios, and coordination. One picture, not three
-                separate products.
+                Your plan, your portfolio, and your other advisors, all working
+                from the same numbers.
               </p>
 
               <ul className="fv-wm__pillars">
                 {PILLARS.map((pillar) => (
                   <li key={pillar.title} className="fv-wm__pillar">
-                    <figure className="fv-wm__pillar-media">
-                      <div className="fv-wm__pillar-plane">
-                        <WmPillarVisual
-                          id={pillar.diagram}
-                          className="fv-wm__pillar-svg"
-                        />
-                      </div>
-                    </figure>
                     <div className="fv-wm__pillar-copy">
                       <p className="fv-wm__pillar-index" aria-hidden>
                         {pillar.index}
@@ -200,6 +199,62 @@ export default function WealthManagementPage() {
                 people in the middle.
               </p>
               <WmDomainsRail domains={PLANNING_DOMAINS} />
+            </section>
+
+            <section
+              className="fv-wm__section fv-wm__section--center"
+              aria-labelledby="wm-outside"
+            >
+              <h2
+                id="wm-outside"
+                className="fv-wm__section-title fv-wm__section-title--center"
+              >
+                If it affects your financial life, we advise on it.
+              </h2>
+              <div className="fv-wm__prose fv-wm__prose--center">
+                <p>
+                  Real estate, a concentrated business stake, a current 401(k),
+                  private holdings, or a vineyard: if you own assets outside of
+                  Fairview, we include them in your overall plan. You have one
+                  financial life; you shouldn&apos;t have six disconnected plans.
+                </p>
+              </div>
+
+              <WmOnePlan />
+            </section>
+
+            <section
+              className="fv-wm__section fv-wm__section--mc"
+              aria-labelledby="wm-tech"
+            >
+              <div className="fv-wm-mc-split">
+                <div className="fv-wm-mc-split__copy">
+                  <h2 id="wm-tech" className="fv-wm__section-title">
+                  Technology built around how you want to see your money.
+                  </h2>
+                  <div className="fv-wm__prose">
+                    <p>
+                      We use software to stress-test your plan against bad
+                      markets, rising taxes, and unexpected events. Not to draw
+                      straight lines pointing upward. Through a secure portal,
+                      you can view, and update, your entire financial picture
+                      in real time, including the assets we don&apos;t manage.
+                    </p>
+                    <p>
+                      Some of our clients like to inspect every line item and
+                      stress test. Others just want the summary. We design your
+                      reporting around what you actually want to see.
+                    </p>
+                  </div>
+                  <p className="fv-wm__tech-more">
+                    <Link href="/firm/technology" className="fv-wm__more">
+                      More on how we use technology
+                      <LinkArrow />
+                    </Link>
+                  </p>
+                </div>
+                <WmTwoFutures />
+              </div>
             </section>
 
             <section
@@ -244,62 +299,6 @@ export default function WealthManagementPage() {
                   </p>
                 </div>
               </div>
-            </section>
-
-            <section
-              className="fv-wm__section fv-wm__section--mc"
-              aria-labelledby="wm-tech"
-            >
-              <div className="fv-wm-mc-split">
-                <div className="fv-wm-mc-split__copy">
-                  <h2 id="wm-tech" className="fv-wm__section-title">
-                  Technology built around how you want to see your money.
-                  </h2>
-                  <div className="fv-wm__prose">
-                    <p>
-                      We use software to stress-test your plan against bad
-                      markets, rising taxes, and unexpected events. Not to draw
-                      straight lines pointing upward. Through a secure portal,
-                      you can view, and update, your entire financial picture
-                      in real time, including the assets we don&apos;t manage.
-                    </p>
-                    <p>
-                      Some of our clients like to inspect every line item and
-                      stress test. Others just want the summary. We design your
-                      reporting around what you actually want to see.
-                    </p>
-                  </div>
-                  <p className="fv-wm__tech-more">
-                    <Link href="/firm/technology" className="fv-wm__more">
-                      More on how we use technology
-                      <LinkArrow />
-                    </Link>
-                  </p>
-                </div>
-                <WmTwoFutures />
-              </div>
-            </section>
-
-            <section
-              className="fv-wm__section fv-wm__section--center"
-              aria-labelledby="wm-outside"
-            >
-              <h2
-                id="wm-outside"
-                className="fv-wm__section-title fv-wm__section-title--center"
-              >
-                If it affects your financial life, we advise on it.
-              </h2>
-              <div className="fv-wm__prose fv-wm__prose--center">
-                <p>
-                  Real estate, a concentrated business stake, a current 401(k),
-                  private holdings, or a vineyard: if you own assets outside of
-                  Fairview, we include them in your overall plan. You have one
-                  financial life; you shouldn&apos;t have six disconnected plans.
-                </p>
-              </div>
-
-              <WmOnePlan />
             </section>
 
             <section

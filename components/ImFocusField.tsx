@@ -56,10 +56,6 @@ export default function ImFocusField() {
           />
         ))}
       </div>
-      <figcaption className="fv-im-focus__cap">
-        <span>Many companies considered.</span>{" "}
-        <strong>25 to 30 owned.</strong>
-      </figcaption>
     </figure>
   );
 }

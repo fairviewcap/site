@@ -278,13 +278,14 @@ function WorldProto({ className }: DiagramProps) {
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Six steps from the bright accent to a deep green, all readable on the plane
     const greens = [
-      "#b8f0d4",
-      "#8ee4b8",
       "#49cc8a",
-      "#2fb36f",
-      "#1e8f56",
-      "#146b40",
+      "#3dbb7c",
+      "#31a96e",
+      "#259660",
+      "#1a8352",
+      "#107044",
     ];
     const n = 6;
     const cols = 12;
@@ -309,6 +310,8 @@ function WorldProto({ className }: DiagramProps) {
     let balls: Ball[] = [];
     let started = reduced;
     let done = reduced;
+    // The closing line through the seated row: 0 = not drawn, 1 = fully drawn
+    let line = reduced ? 1 : 0;
     let raf = 0;
     let last = 0;
     let visible = false;
@@ -378,6 +381,22 @@ function WorldProto({ className }: DiagramProps) {
       }
     };
 
+    const drawLine = () => {
+      if (line <= 0) return;
+      const a = restOf(0);
+      const z = restOf(n - 1);
+      const x0 = a.x - r * 1.8;
+      const x1 = z.x + r * 1.8;
+      const ease = 1 - Math.pow(1 - Math.min(1, line), 3);
+      ctx.beginPath();
+      ctx.moveTo(x0, a.y);
+      ctx.lineTo(x0 + (x1 - x0) * ease, a.y);
+      ctx.strokeStyle = "#1a8352";
+      ctx.lineWidth = Math.max(2, r * 0.32);
+      ctx.lineCap = "round";
+      ctx.stroke();
+    };
+
     const drawGrid = () => {
       ctx.strokeStyle = "#c5c5bf";
       ctx.lineWidth = 1;
@@ -409,6 +428,7 @@ function WorldProto({ className }: DiagramProps) {
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
       drawGrid();
+      drawLine();
       for (const b of balls) {
         if (b.state === "wait") continue;
         ctx.beginPath();
@@ -428,13 +448,21 @@ function WorldProto({ className }: DiagramProps) {
 
       if (reduced) {
         done = true;
+        line = 1;
         draw();
         return;
       }
 
-      if (!started || done || !visible || !pageVisible()) {
+      // Balls seated: draw the line through the row, then stop
+      if (done) {
+        line = Math.min(1, line + dt / 0.7);
         draw();
-        if (done) return;
+        if (line < 1) raf = requestAnimationFrame(tick);
+        return;
+      }
+
+      if (!started || !visible || !pageVisible()) {
+        draw();
         last = 0;
         return;
       }
@@ -507,12 +535,11 @@ function WorldProto({ className }: DiagramProps) {
       if (balls.every((b) => b.state === "seated")) done = true;
 
       draw();
-      if (done) return;
       raf = requestAnimationFrame(tick);
     };
 
     const kick = () => {
-      if (raf || done) return;
+      if (raf || (done && line >= 1)) return;
       last = 0;
       raf = requestAnimationFrame(tick);
     };
@@ -522,7 +549,8 @@ function WorldProto({ className }: DiagramProps) {
         visible = Boolean(entry?.isIntersecting);
         kick();
       },
-      { threshold: 0.5, rootMargin: "0px 0px -32% 0px" },
+      // Start once most of the box is on screen, so nobody sees an empty grid
+      { threshold: 0.6 },
     );
     io.observe(wrap);
     document.addEventListener("visibilitychange", kick);
