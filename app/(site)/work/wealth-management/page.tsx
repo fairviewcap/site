@@ -261,14 +261,32 @@ export default function WealthManagementPage() {
               className="fv-wm__section"
               aria-labelledby="wm-relationship"
             >
-              <h2
-                id="wm-relationship"
-                className="fv-wm__section-title fv-wm__section-title--center"
-              >
-                Logic removes the noise.
-                <br />
-                Judgment holds the path.
-              </h2>
+              {/* Full-width desert photo; its sky fades into the page and, on
+                  wide screens, the headline sits in it. */}
+              <div className="fv-wm-sky">
+                <div className="fv-wm-sky__copy">
+                  <h2
+                    id="wm-relationship"
+                    className="fv-wm__section-title fv-wm__section-title--center"
+                  >
+                    Logic removes the noise.
+                    <br />
+                    Judgment holds the path.
+                  </h2>
+                </div>
+                <figure className="fv-wm-sky__media" aria-hidden>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/photography/wealth/fv-wm-sky.avif"
+                    alt=""
+                    width={2400}
+                    height={1200}
+                    loading="lazy"
+                    decoding="async"
+                    className="fv-wm-sky__img"
+                  />
+                </figure>
+              </div>
 
               <WmHorizonSwitch />
 

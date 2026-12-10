@@ -13156,3 +13156,82 @@ html.fv-review-on {
     object-position: 22% 100%;
   }
 }
+
+/* Wealth Management: the desert photo runs the full width of the screen.
+   Its sky was faded into the page colour, so it has no top edge. Wide
+   screens: the headline sits in the sky. Smaller screens: headline, then the
+   photo rising out of the page beneath it, cropped around the two walkers. */
+.fv-wm-page .fv-wm-sky {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+}
+
+.fv-wm-page .fv-wm-sky__copy {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--fv-page-x);
+}
+
+.fv-wm-page .fv-wm-sky__copy .fv-wm__section-title {
+  margin-bottom: 0;
+}
+
+.fv-wm-page .fv-wm-sky__media {
+  margin: -1.5rem 0 0;
+  padding: 0;
+}
+
+.fv-wm-page .fv-wm-sky__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .fv-wm-page .fv-wm-sky__img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 52% 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm-sky {
+    display: grid;
+  }
+
+  .fv-wm-page .fv-wm-sky__copy,
+  .fv-wm-page .fv-wm-sky__media {
+    grid-area: 1 / 1;
+  }
+
+  .fv-wm-page .fv-wm-sky__copy {
+    align-self: start;
+    padding-top: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .fv-wm-page .fv-wm-sky__media {
+    margin: 0;
+  }
+}
+
+/* Room between the bottom of the photo and the guidance chart */
+.fv-wm-page .fv-wm-sky + * {
+  margin-top: 4rem;
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm-sky + * {
+    margin-top: 6rem;
+  }
+}
+
+/* The headline now sits inside the photo's faded sky, below its invisible
+   top edge, so take that offset back out of the gap above it */
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm > .fv-wm__section--mc + .fv-wm__section {
+    --fv-wm-inset: 46px;
+  }
+}

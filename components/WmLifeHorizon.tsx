@@ -26,7 +26,7 @@ const SCENES: { q: string; fill: string; photo: string }[] = [
   },
   { q: "Building a legacy?", fill: "#2f3632", photo: lifeTall("legacy") },
   { q: "Buying a first home?", fill: "#333a2f", photo: heroTall("firsthome") },
-  { q: "Dream travel?", fill: "#4a5c62", photo: heroTall("travel2") },
+  { q: "Dream travel?", fill: "#4a5c62", photo: heroTall("travel") },
   {
     q: "Assisting adult children?",
     fill: "#6b6358",
