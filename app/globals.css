@@ -4753,9 +4753,11 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
     min-width: 0;
   }
 
+  /* Narrower and balanced so the headline stacks in even lines, no widow */
   .fv-wm-mc-split__copy .fv-wm__section-title {
-    max-width: 24rem;
+    max-width: 20.5rem;
     margin-bottom: 1.1rem;
+    text-wrap: balance;
   }
 
   .fv-wm-mc-split__copy .fv-wm__prose {
