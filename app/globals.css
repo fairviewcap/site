@@ -13086,3 +13086,73 @@ html.fv-review-on {
 .fv-im-page .fv-im-sheet .fv-wm__prose p {
   color: var(--fv-lede-color);
 }
+
+/* Investment Management: the field photo runs the full width of the screen.
+   Its sky was faded into the page colour, so it has no top edge. Phones and
+   tablets: text, then the photo rising out of the page beneath it. Wide
+   screens: the text sits in the sky, above the horizon. */
+.fv-im-page .fv-im-sky {
+  position: relative;
+  align-self: center;
+  width: 100vw;
+  max-width: none;
+}
+
+.fv-im-page .fv-im-sky__copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: calc(42rem + 2 * var(--fv-page-x));
+  margin-inline: auto;
+  padding-inline: var(--fv-page-x);
+}
+
+.fv-im-page .fv-im-sky__media {
+  margin: -2.5rem 0 0;
+  padding: 0;
+}
+
+.fv-im-page .fv-im-sky__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1100px) {
+  .fv-im-page .fv-im-sky {
+    display: grid;
+  }
+
+  .fv-im-page .fv-im-sky__copy,
+  .fv-im-page .fv-im-sky__media {
+    grid-area: 1 / 1;
+  }
+
+  .fv-im-page .fv-im-sky__copy {
+    align-self: start;
+    padding-top: clamp(1rem, 3vw, 3rem);
+  }
+
+  .fv-im-page .fv-im-sky__media {
+    margin: 0;
+  }
+}
+
+.fv-im-page .fv-im-sky + .fv-im-stage {
+  margin-top: 5rem;
+}
+
+@media (min-width: 900px) {
+  .fv-im-page .fv-im-sky + .fv-im-stage {
+    margin-top: 7rem;
+  }
+}
+
+/* Phones: crop squarer around the hand so it doesn't shrink to a strip */
+@media (max-width: 767px) {
+  .fv-im-page .fv-im-sky__img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 22% 100%;
+  }
+}

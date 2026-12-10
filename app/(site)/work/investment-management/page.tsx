@@ -199,37 +199,50 @@ export default function InvestmentManagementPage() {
                 We start with the world, then narrow to companies.
               </h2>
 
-              <div className="fv-im-stage" aria-labelledby="im-stage-economy">
-                <h3 id="im-stage-economy" className="fv-im-stage__title">
-                  Macro trends &amp; economic scenarios
-                </h3>
-                <div className="fv-wm__prose">
-                  <p>
-                    We study and assess the macroeconomic and geopolitical
-                    environment to form views on the outlook for key investment
-                    factors, including GDP, inflation, employment, interest
-                    rates, currency, monetary policy and fiscal trends.
-                  </p>
-                  <p>
-                    We realize that this is an inexact science, that most
-                    economists are more often wrong than right, and that at any
-                    point in time divergent outcomes can have reasonably high
-                    probabilities. Accordingly, we seek to identify and
-                    understand all possible scenarios and position our
-                    portfolios to diversify and benefit from opportunities,
-                    while also mitigating risks.
-                  </p>
-                  <p>
-                    We also consider the need to preserve purchasing power for
-                    dollar-denominated clients, with investments in companies
-                    with hard assets, pricing power and significant exports.
-                  </p>
-                </div>
-                <figure className="fv-im-macro__media">
-                  <div className="fv-im-macro__plane">
-                    {/* Hand sits left of center: keep it in frame as the slot narrows. */}
-                    <HeroPhoto id="soil" variant="wide" objectPosition="30% 40%" />
+              {/* Full-width field photo; the sky fades into the page, and on
+                  wide screens the text sits in it. Stacked on smaller screens. */}
+              <div
+                className="fv-im-stage fv-im-sky"
+                aria-labelledby="im-stage-economy"
+              >
+                <div className="fv-im-sky__copy">
+                  <h3 id="im-stage-economy" className="fv-im-stage__title">
+                    Macro trends &amp; economic scenarios
+                  </h3>
+                  <div className="fv-wm__prose">
+                    <p>
+                      We study and assess the macroeconomic and geopolitical
+                      environment to form views on the outlook for key investment
+                      factors, including GDP, inflation, employment, interest
+                      rates, currency, monetary policy and fiscal trends.
+                    </p>
+                    <p>
+                      We realize that this is an inexact science, that most
+                      economists are more often wrong than right, and that at any
+                      point in time divergent outcomes can have reasonably high
+                      probabilities. Accordingly, we seek to identify and
+                      understand all possible scenarios and position our
+                      portfolios to diversify and benefit from opportunities,
+                      while also mitigating risks.
+                    </p>
+                    <p>
+                      We also consider the need to preserve purchasing power for
+                      dollar-denominated clients, with investments in companies
+                      with hard assets, pricing power and significant exports.
+                    </p>
                   </div>
+                </div>
+                <figure className="fv-im-sky__media" aria-hidden>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/photography/investment/fv-im-sky.avif"
+                    alt=""
+                    width={2000}
+                    height={1468}
+                    loading="lazy"
+                    decoding="async"
+                    className="fv-im-sky__img"
+                  />
                 </figure>
               </div>
 
