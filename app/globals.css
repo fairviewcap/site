@@ -6456,7 +6456,7 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
 
 @keyframes fv-im-eq-gate-out {
   to {
-    opacity: 0.22;
+    opacity: 0.32;
   }
 }
 
@@ -13233,5 +13233,217 @@ html.fv-review-on {
 @media (min-width: 900px) {
   .fv-wm-page .fv-wm > .fv-wm__section--mc + .fv-wm__section {
     --fv-wm-inset: 46px;
+  }
+}
+
+/* Founder letter: a tighter, larger portrait of Andy */
+.fv-why__signoff {
+  gap: 1rem;
+}
+
+.fv-why__signoff-photo {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-position: 50% 50%;
+}
+
+@media (min-width: 768px) {
+  .fv-why__signoff-photo {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+/* Why Fairview, One fee: more white space around the statement */
+.fv-why-one {
+  padding-top: 4rem;
+  padding-bottom: 7rem;
+}
+
+@media (min-width: 900px) {
+  .fv-why-one {
+    padding-top: 5rem;
+    padding-bottom: 9rem;
+  }
+}
+
+/* Why Fairview: the research headline at the same size as "One fee." */
+.fv-why-research .fv-why-research__h2 {
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+
+/* Why Fairview opener: a ruler with one tick per year since 1995, drawn in
+   left to right under the headline. Grey ticks, decades a little taller,
+   this year in mint. */
+.fv-why-ruler {
+  width: min(80%, 26rem);
+  margin: 1.75rem auto 0;
+}
+
+.fv-why-ruler__ticks {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 14px;
+}
+
+.fv-why-ruler__tick {
+  width: 1px;
+  height: 8px;
+  background: rgba(242, 241, 239, 0.42);
+  transform-origin: bottom center;
+}
+
+.fv-why-ruler__tick.is-decade {
+  height: 11px;
+  background: rgba(242, 241, 239, 0.62);
+}
+
+.fv-why-ruler__tick.is-now {
+  width: 2px;
+  height: 14px;
+  background: #8ee4b8;
+}
+
+.fv-why-ruler__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(242, 241, 239, 0.6);
+}
+
+.fv-why-ruler__labels span:last-child {
+  color: #8ee4b8;
+}
+
+/* Hidden until the entrance starts */
+.fv-why-ruler__tick {
+  transform: scaleY(0);
+}
+
+.fv-why-ruler__labels span {
+  opacity: 0;
+}
+
+.fv-why-cine.is-in .fv-why-ruler__tick {
+  animation: fv-why-tick-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(420ms + var(--fv-tick-i) * 42ms);
+}
+
+.fv-why-cine.is-in .fv-why-ruler__labels span:first-child {
+  animation: fv-why-label-in 500ms ease 420ms both;
+}
+
+.fv-why-cine.is-in .fv-why-ruler__labels span:last-child {
+  animation: fv-why-label-in 500ms ease 1750ms both;
+}
+
+@keyframes fv-why-tick-in {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fv-why-label-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-why-ruler__tick,
+  .fv-why-cine.is-in .fv-why-ruler__tick {
+    transform: none;
+    animation: none;
+  }
+
+  .fv-why-ruler__labels span,
+  .fv-why-cine.is-in .fv-why-ruler__labels span {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* Why Fairview, One fee: six grey ticks (six separate bills) slide together
+   and become one green tick. Same hairline language as the opener's ruler. */
+.fv-why-one__merge {
+  position: relative;
+  width: 9rem;
+  height: 18px;
+  margin: -0.25rem 0 0.25rem;
+}
+
+.fv-why-one__bill,
+.fv-why-one__fee {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  margin-left: -0.5px;
+  width: 1px;
+  transform-origin: bottom center;
+}
+
+.fv-why-one__bill {
+  height: 11px;
+  background: var(--fv-muted);
+  opacity: 0.55;
+  transform: translateX(var(--fv-bill-x));
+}
+
+.fv-why-one__fee {
+  width: 2px;
+  margin-left: -1px;
+  height: 18px;
+  background: var(--fv-eyebrow-green);
+  transform: scaleY(0);
+}
+
+.fv-why-one.is-in .fv-why-one__bill {
+  animation: fv-why-bills-merge 1100ms cubic-bezier(0.65, 0, 0.35, 1) 700ms both;
+}
+
+.fv-why-one.is-in .fv-why-one__fee {
+  animation: fv-why-fee-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 1650ms both;
+}
+
+@keyframes fv-why-bills-merge {
+  0% {
+    transform: translateX(var(--fv-bill-x));
+    opacity: 0.55;
+  }
+  80% {
+    transform: translateX(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes fv-why-fee-rise {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-why-one__bill,
+  .fv-why-one.is-in .fv-why-one__bill {
+    opacity: 0;
+    animation: none;
+  }
+
+  .fv-why-one__fee,
+  .fv-why-one.is-in .fv-why-one__fee {
+    transform: none;
+    animation: none;
   }
 }

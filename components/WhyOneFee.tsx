@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const PARAS = [
   "We charge one fee based on the assets we manage for you. No commissions for steering you into specific investments, no shareholders asking why margins weren't higher this quarter.",
@@ -44,6 +44,18 @@ export default function WhyOneFee() {
         <br />
         Zero conflicts.
       </h2>
+
+      {/* Six separate bills (from the copy below) slide together into one */}
+      <div className="fv-why-one__merge" aria-hidden>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <span
+            key={i}
+            className="fv-why-one__bill"
+            style={{ "--fv-bill-x": `${(i - 2.5) * 26}px` } as CSSProperties}
+          />
+        ))}
+        <span className="fv-why-one__fee" />
+      </div>
 
       <div className="fv-why-one__copy">
         {PARAS.map((text) => (

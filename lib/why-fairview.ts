@@ -71,7 +71,7 @@ const WHY_TIMELINE_PAST: WhyTimelineEntry[] = [
   },
   {
     when: "2023",
-    what: "Silicon Valley Bank collapses, a few miles from our office",
+    what: "Silicon Valley Bank collapses, a short drive from our office",
     photo: crisisPhoto("2023"),
   },
   {

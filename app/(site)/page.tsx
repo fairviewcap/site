@@ -58,16 +58,15 @@ export default function Home() {
                 as of Sept&nbsp;30,&nbsp;2026
               </dd>
             </div>
-            {/* PLACEHOLDER: replaces "100% independent and internally owned",
-                which Andrew's quote below already says. Client to supply a
-                third fact (e.g. advisors, average client tenure) and Marcia to
-                approve it before launch. */}
+            {/* "250+" is a floor, so it stays true as the firm grows; matches
+                "over 250 clients" in the Why Fairview letter. Marcia to confirm
+                it agrees with the Form ADV count and needs no "as of" date. */}
             <div className="fv-hero__proof-item">
-              <dt className="fv-hero__proof-value fv-nums">00</dt>
+              <dt className="fv-hero__proof-value fv-nums">250+</dt>
               <dd className="fv-hero__proof-label">
-                Placeholder metric,
+                Clients, and we limit
                 <br />
-                client to supply
+                how many we take
               </dd>
             </div>
           </dl>

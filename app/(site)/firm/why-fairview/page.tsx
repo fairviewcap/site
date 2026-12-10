@@ -90,10 +90,10 @@ export default function WhyFairviewPage() {
             </p>
             <div className="fv-why__signoff">
               <img
-                src="/photography/founder/founder.avif"
+                src="/photography/founder/founder-face.avif"
                 alt=""
-                width={228}
-                height={286}
+                width={240}
+                height={240}
                 className="fv-why__signoff-photo"
               />
               <p className="fv-why__signoff-name">
