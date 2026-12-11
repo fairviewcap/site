@@ -26,13 +26,13 @@ const SCENES: { q: string; fill: string; photo: string }[] = [
   },
   { q: "Building a legacy?", fill: "#2f3632", photo: lifeTall("legacy") },
   { q: "Buying a first home?", fill: "#333a2f", photo: heroTall("firsthome") },
-  { q: "Dream travel?", fill: "#4a5c62", photo: heroTall("travel") },
+  { q: "Dream travel?", fill: "#4a5c62", photo: lifeTall("travel-train") },
   {
     q: "Assisting adult children?",
     fill: "#6b6358",
     photo: lifeTall("adult-children"),
   },
-  { q: "Philanthropy?", fill: "#44554a", photo: lifeTall("philanthropy") },
+  { q: "Philanthropy?", fill: "#44554a", photo: lifeTall("philanthropy-field") },
   { q: "Retirement?", fill: "#8a8478", photo: lifeTall("retirement") },
   {
     q: "An inheritance arrives?",

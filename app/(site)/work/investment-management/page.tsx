@@ -392,7 +392,7 @@ export default function InvestmentManagementPage() {
               </h2>
               <figure className="fv-im-impl__media">
               <div className="fv-wm-hero__plane">
-                <HeroPhoto id="table" variant="wide" />
+                <HeroPhoto id="forest" variant="wide" />
               </div>
             </figure>
               <div className="fv-wm__prose fv-im-impl__close">

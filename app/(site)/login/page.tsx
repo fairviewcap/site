@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <main className="fv-frame bg-[var(--fv-bg)] pt-10 pb-20 sm:pt-14 sm:pb-28">
+    <main className="fv-frame fv-login-page bg-[var(--fv-bg)] pt-10 pb-20 sm:pt-14 sm:pb-28">
       <PageEnter>
         <div className="fv-portals">
           <header className="fv-portals__intro" data-enter="0">

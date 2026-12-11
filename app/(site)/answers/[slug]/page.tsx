@@ -9,6 +9,7 @@ import {
   getRelatedAnswers,
 } from "@/lib/answers/store";
 import AnswerViewLogger from "./AnswerViewLogger";
+import { metaDescription } from "@/lib/meta-description";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,10 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!item) return {};
   return {
     title: `${item.question} | Straight Answers | Fairview Capital`,
-    description: item.answer,
+    description: metaDescription(item.answer),
     openGraph: {
       title: item.question,
-      description: item.answer,
+      description: metaDescription(item.answer),
       type: "article",
     },
   };

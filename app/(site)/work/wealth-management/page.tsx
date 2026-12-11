@@ -11,7 +11,6 @@ import WmPillarVisual, {
 } from "@/components/WmPillarVisual";
 import { FIRM } from "@/lib/firm";
 
-const WmDomainsRail = dynamic(() => import("@/components/WmDomainsRail"));
 const WmHorizonSwitch = dynamic(() => import("@/components/WmHorizonSwitch"));
 const WmIphoneMedia = dynamic(() => import("@/components/WmIphoneMedia"));
 const WmLifeHorizon = dynamic(() => import("@/components/WmLifeHorizon"));
@@ -86,7 +85,7 @@ const PLANNING_DOMAINS = [
   },
   {
     title: "Income & Tax",
-    src: "/photography/5x7-cards/fv-taxes.avif",
+    src: "/photography/5x7-cards/fv-taxes-barrel.avif",
     items: [
       "Tax-efficient investing",
       "Withdrawal strategy",
@@ -96,7 +95,7 @@ const PLANNING_DOMAINS = [
   },
   {
     title: "Investment Strategy",
-    src: "/photography/5x7-cards/fv-investment-strategy.avif",
+    src: "/photography/5x7-cards/fv-investment-strategy-pencil.avif",
     items: [
       "Investment selection",
       "Asset allocation",
@@ -106,7 +105,7 @@ const PLANNING_DOMAINS = [
   },
   {
     title: "Insurance",
-    src: "/photography/5x7-cards/fv-insurance.avif",
+    src: "/photography/5x7-cards/fv-insurance-bike.avif",
     items: [
       "Insurance review",
       "Life",
@@ -200,13 +199,52 @@ export default function WealthManagementPage() {
                 reach its goals. Across investments, taxes, estate, and the
                 people in the middle.
               </p>
-              <WmDomainsRail domains={PLANNING_DOMAINS} />
+              {/* Six planning areas, three across. The services under each are
+                  always shown: this is the clearest answer on the page to
+                  "what do I actually get?" */}
+              <ul className="fv-wm-domains">
+                {PLANNING_DOMAINS.map((domain, i) => (
+                  <li key={domain.title} className="fv-wm-domains__card">
+                    <figure className="fv-wm-domains__face">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={domain.src}
+                        alt=""
+                        width={1200}
+                        height={1680}
+                        loading="lazy"
+                        decoding="async"
+                        className="fv-wm-domains__img"
+                      />
+                      <span className="fv-wm-domains__shade" aria-hidden />
+                      <div className="fv-wm-domains__meta">
+                        <span className="fv-wm-domains__index" aria-hidden>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <h3 className="fv-wm-domains__title">{domain.title}</h3>
+                      </div>
+                    </figure>
+                    <ul className="fv-wm-domains__items">
+                      {domain.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             <section
               className="fv-wm__section fv-wm__section--center"
               aria-labelledby="wm-outside"
             >
+              {/* The vineyard from the paragraph's list, pictured above the
+                  headline; the One plan pills close the section on it. */}
+              <figure className="fv-wm-vineyard">
+                <div className="fv-wm-hero__plane">
+                  <HeroPhoto id="vineyard" variant="wide" />
+                </div>
+              </figure>
               <p className="fv-wm__eyebrow fv-wm-kicker fv-wm-kicker--center">Beyond the portfolio</p>
               <h2
                 id="wm-outside"

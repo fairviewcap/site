@@ -8,7 +8,7 @@
   /* Solid sage field — footer bar */
   --fv-sage: #64685f;
   /* Filled buttons / CTAs */
-  --fv-btn: #7c857a;
+  --fv-btn: #6d756b; /* 4.76:1 with white text (AA) */
   --fv-logo-green: #0d905a;
   --fv-rule: rgba(20, 20, 20, 0.12);
   --fv-rule-strong: rgba(20, 20, 20, 0.22);
@@ -717,7 +717,7 @@ body {
 }
 
 .fv-nav-chip__talk:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 .fv-nav-chip__login {
@@ -2010,7 +2010,7 @@ body {
 }
 
 .fv-team-bio__cta:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 .fv-team-bio__more {
@@ -2301,7 +2301,7 @@ body {
 }
 
 .fv-fees__cta:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 @keyframes fv-fees-in {
@@ -3872,7 +3872,7 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
 }
 
 .fv-why__cta:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 /* Community — short neighbor statement + full-column hero */
@@ -4638,7 +4638,6 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   --fv-im-hit: #49cc8a;
 }
 
-.fv-wm-page .fv-wm-posters,
 .fv-wm-page .fv-wm-reach,
 .fv-wm-page .fv-wm-horizon-sw {
   align-self: stretch;
@@ -5654,270 +5653,6 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   text-align: center;
   margin-left: auto;
   margin-right: auto;
-}
-
-.fv-wm-posters {
-  width: 100%;
-  max-width: none;
-}
-
-.fv-wm-posters__rail {
-  display: flex;
-  gap: 0.85rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-left: 0;
-  width: calc(100% + var(--fv-page-x));
-  max-width: none;
-  padding: 0.15rem 0 0.35rem;
-  -webkit-overflow-scrolling: touch;
-}
-
-.fv-wm-posters__rail::-webkit-scrollbar {
-  display: none;
-}
-
-.fv-wm-posters__card {
-  flex: 0 0 auto;
-  width: min(15.5rem, 72vw);
-  scroll-snap-align: start;
-}
-
-@media (min-width: 900px) {
-  .fv-wm-posters__card {
-    width: 16.5rem;
-  }
-}
-
-@media (min-width: 1100px) {
-  .fv-wm-posters__rail {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    width: 100%;
-    overflow: visible;
-    scroll-snap-type: none;
-  }
-
-  .fv-wm-posters__card {
-    width: auto;
-    min-width: 0;
-  }
-
-  .fv-wm-posters__nav {
-    display: none;
-  }
-}
-
-.fv-wm-posters__hit {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 5 / 7;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--fv-radius-media);
-  overflow: hidden;
-  background: #333a2f;
-  cursor: pointer;
-  text-align: left;
-  color: #fff;
-}
-
-.fv-wm-posters__hit:focus-visible {
-  outline: 2px solid var(--fv-fg);
-  outline-offset: 3px;
-}
-
-.fv-wm-posters__media {
-  position: absolute;
-  inset: 0;
-  display: block;
-  transition: opacity 320ms ease;
-}
-
-.fv-wm-posters__card.is-open .fv-wm-posters__media {
-  opacity: 0.18;
-}
-
-.fv-wm-posters__img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.fv-wm-posters__shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(10, 10, 10, 0.62) 0%,
-    rgba(10, 10, 10, 0.18) 38%,
-    rgba(10, 10, 10, 0.06) 100%
-  );
-  pointer-events: none;
-  transition: opacity 280ms ease;
-}
-
-.fv-wm-posters__card.is-open .fv-wm-posters__shade {
-  opacity: 0;
-}
-
-.fv-wm-posters__meta {
-  position: absolute;
-  top: 0.95rem;
-  left: 0.95rem;
-  right: 3.25rem;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  transition: opacity 220ms ease;
-}
-
-.fv-wm-posters__card.is-open .fv-wm-posters__meta {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.fv-wm-posters__index {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.fv-wm-posters__title {
-  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  color: #fff;
-}
-
-.fv-wm-posters__panel {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.1rem 1rem 3.25rem;
-  background: #333a2f;
-  color: #fff;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 320ms ease;
-}
-
-.fv-wm-posters__card.is-open .fv-wm-posters__panel {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.fv-wm-posters__panel-top {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding-right: 0.25rem;
-}
-
-.fv-wm-posters__panel .fv-wm-posters__index {
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.fv-wm-posters__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-}
-
-.fv-wm-posters__list li {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.fv-wm-posters__plus {
-  position: absolute;
-  right: 0.85rem;
-  bottom: 0.85rem;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 1px 2px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(10px) saturate(1.2);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 1.05rem;
-  font-weight: 400;
-  line-height: 1;
-  transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease;
-}
-
-.fv-wm-posters__card.is-open .fv-wm-posters__plus {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.32);
-  color: #fff;
-}
-
-.fv-wm-posters__nav {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-top: 0.85rem;
-  padding-left: 0;
-}
-
-.fv-wm-posters__step {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--fv-muted);
-  cursor: pointer;
-  transition: color 160ms ease, opacity 160ms ease;
-}
-
-.fv-wm-posters__step:hover:not(:disabled) {
-  color: var(--fv-fg);
-}
-
-.fv-wm-posters__step:disabled {
-  opacity: 0.28;
-  cursor: default;
 }
 
 .fv-wm__section--center .fv-im-steps,
@@ -6957,20 +6692,6 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   color: #fff;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fv-wm-posters__rail {
-    scroll-behavior: auto;
-  }
-
-  .fv-wm-posters__media,
-  .fv-wm-posters__shade,
-  .fv-wm-posters__meta,
-  .fv-wm-posters__panel,
-  .fv-wm-posters__plus {
-    transition: none;
-  }
-}
-
 /* Life events: every question visible at once (chips on phones, a list
    beside the photo on desktop); the photo follows the active question. */
 .fv-wm-life {
@@ -7887,7 +7608,7 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
 }
 
 .fv-wm__cta:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 @media (max-width: 519px) {
@@ -8254,7 +7975,7 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
 }
 
 .fv-answers__cta:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 @media (max-width: 519px) {
@@ -10196,7 +9917,7 @@ html[data-shell="learn"] #main {
 
 .fv-btn:hover,
 .fv-contact__send:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 .fv-btn:disabled,
@@ -10559,7 +10280,7 @@ a.fv-portals__door:hover .fv-portals__door-name {
 
 a.fv-portals__door:hover .fv-portals__door-go,
 a.fv-portals__door-go:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 /* Custodian logins — secondary; not Fairview portals */
@@ -10656,7 +10377,7 @@ a.fv-portals__door-go:hover {
 }
 
 .fv-leave__continue:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 .fv-leave__cancel {
@@ -13875,4 +13596,175 @@ html[data-shell="privacy"] {
 
 .fv-wm-page .fv-wm-kicker--center {
   text-align: center;
+}
+
+/* Log in: on wide, tall screens the page fills the view below the header and
+   the doors sit in the middle, a touch above true centre (more padding below).
+   The footer starts just below the fold. Phones and short screens keep the
+   normal flow. 4.75rem is the fixed header's height. */
+@media (min-width: 900px) and (min-height: 760px) {
+  .fv-login-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 4.75rem);
+    padding-top: 2rem;
+    padding-bottom: 6rem;
+  }
+}
+
+/* Wealth Management: the vineyard photo leads "Beyond the portfolio", in the
+   same rounded frame and width as the other in-body photos. */
+.fv-wm-page .fv-wm-vineyard {
+  align-self: center;
+  width: min(calc(100vw - 2 * var(--fv-page-x)), var(--fv-close-media-max, 50rem));
+  margin: 0 0 2.5rem;
+  padding: 0;
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm-vineyard {
+    margin-bottom: 3.5rem;
+  }
+}
+
+/* Wealth Management: "What we cover" — six planning areas, three across on
+   desktop and two on phones. Tall photos (4:5) set it apart from the square
+   IM theme cards; the services sit under each photo, always visible. */
+.fv-wm-page .fv-wm-domains {
+  list-style: none;
+  align-self: center;
+  width: min(calc(100vw - 2 * var(--fv-page-x)), 67rem);
+  margin: 2.25rem auto 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.85rem;
+  row-gap: 2rem;
+  text-align: left;
+}
+
+@media (min-width: 900px) {
+  .fv-wm-page .fv-wm-domains {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 3rem;
+    margin-top: 3rem;
+  }
+}
+
+.fv-wm-domains__card {
+  min-width: 0;
+  margin: 0;
+}
+
+.fv-wm-domains__face {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--fv-radius-media);
+  background: var(--fv-green);
+}
+
+.fv-wm-domains__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: grayscale(1) contrast(1.06);
+}
+
+.fv-wm-domains__shade {
+  position: absolute;
+  inset: 0;
+  /* Deeper at the bottom, where the number and title sit */
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.35) 22%, rgba(10, 10, 10, 0) 48%);
+  pointer-events: none;
+}
+
+/* Number above title, together in the bottom-left corner */
+.fv-wm-domains__meta {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fv-wm-domains__index {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #8ee4b8;
+}
+
+.fv-wm-domains__title {
+  margin: 0;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.fv-wm-domains__items {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--fv-muted);
+}
+
+.fv-wm-domains__items li + li {
+  margin-top: 0.3rem;
+}
+
+@media (min-width: 900px) {
+  .fv-wm-domains__meta {
+    left: 1.1rem;
+    right: 1.1rem;
+    bottom: 1rem;
+  }
+
+  .fv-wm-domains__title {
+    font-size: 1.2rem;
+  }
+
+  .fv-wm-domains__items {
+    margin-top: 1.1rem;
+  }
+
+  .fv-wm-domains__items {
+    font-size: 0.875rem;
+  }
+}
+
+/* Tap targets: grow the hit area of small links to at least 24px (WCAG 2.5.8)
+   with a transparent pseudo-element, so nothing moves visually. */
+.fv-nav-chip__brand,
+.fv-nav-chip a,
+.fv-nav-chip button,
+[class*="__crumb"] a,
+.fv-letters-carousel__marker,
+.fv-plain a {
+  position: relative;
+}
+.fv-nav-chip__brand::after,
+.fv-nav-chip a::after,
+.fv-nav-chip button::after,
+[class*="__crumb"] a::after,
+.fv-letters-carousel__marker::after,
+.fv-plain a::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
 }

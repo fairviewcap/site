@@ -4,10 +4,11 @@ import ContinueBar from "@/components/ContinueBar";
 import PageEnter from "@/components/PageEnter";
 import TeamRail from "@/components/TeamRail";
 import { FIRM, FIRM_ENTITY } from "@/lib/firm";
+import { metaDescription } from "@/lib/meta-description";
 
 export const metadata: Metadata = {
   title: FIRM_ENTITY.contactTitle,
-  description: FIRM_ENTITY.blurb,
+  description: metaDescription(FIRM_ENTITY.blurb),
 };
 
 export default function ContactPage() {

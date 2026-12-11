@@ -7,6 +7,7 @@ export const HERO_IDS = [
   "college",
   "community",
   "firsthome",
+  "forest",
   "fundgrandkids",
   "grandma",
   "kiss",
@@ -18,6 +19,7 @@ export const HERO_IDS = [
   "table",
   "travel",
   "travel2",
+  "vineyard",
   "zoom",
 ] as const;
 
@@ -70,6 +72,12 @@ export const HEROES: Record<HeroId, HeroAsset> = {
     desktop: `${base}/fv-hero-firsthome-h.avif`,
     mobile: `${base}/fv-hero-firsthome-v.avif`,
     alt: "A young couple shares a laugh among moving boxes in a new home.",
+  },
+  forest: {
+    id: "forest",
+    desktop: `${base}/fv-hero-forest-h.avif`,
+    mobile: `${base}/fv-hero-forest-v.avif`,
+    alt: "A young person and a dog stand among tall redwoods, looking up toward the light.",
   },
   fundgrandkids: {
     id: "fundgrandkids",
@@ -136,6 +144,12 @@ export const HEROES: Record<HeroId, HeroAsset> = {
     desktop: `${base}/fv-hero-travel2-h.avif`,
     mobile: `${base}/fv-hero-travel2-v.avif`,
     alt: "Two travelers walk a desert path toward the pyramids.",
+  },
+  vineyard: {
+    id: "vineyard",
+    desktop: `${base}/fv-hero-vineyard-h.avif`,
+    mobile: `${base}/fv-hero-vineyard-v.avif`,
+    alt: "Rows of vines run toward hazy hills in low morning light.",
   },
   zoom: {
     id: "zoom",

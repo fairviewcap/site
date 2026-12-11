@@ -19,6 +19,7 @@ import {
 } from "@/lib/learn/letters";
 import { FIRM } from "@/lib/firm";
 import type { LearnArticle, LearnChannel } from "@/lib/learn/types";
+import { metaDescription } from "@/lib/meta-description";
 
 export const revalidate = 3600;
 
@@ -38,10 +39,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
   return {
     title: `${article.title} | Fairview Capital`,
-    description: article.excerpt,
+    description: metaDescription(article.excerpt),
     openGraph: {
       title: `${article.title} | Fairview Capital`,
-      description: article.excerpt,
+      description: metaDescription(article.excerpt),
       type: "article",
       publishedTime: article.date,
       ...(article.image ? { images: [{ url: article.image }] } : {}),

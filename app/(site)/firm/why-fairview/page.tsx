@@ -8,13 +8,14 @@ import WhyCrisisRail from "@/components/WhyCrisisRail";
 import WhyOpener from "@/components/WhyOpener";
 import WhyTheme from "@/components/WhyTheme";
 import { FIRM, FIRM_ENTITY } from "@/lib/firm";
+import { metaDescription } from "@/lib/meta-description";
 import type { HeroId } from "@/lib/heroes";
 import { whyTimeline } from "@/lib/why-fairview";
 
 export function generateMetadata(): Metadata {
   return {
     title: FIRM_ENTITY.whyTitle,
-    description: FIRM_ENTITY.blurb,
+    description: metaDescription(FIRM_ENTITY.blurb),
   };
 }
 
