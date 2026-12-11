@@ -69,7 +69,10 @@ export default function TechReveal() {
             ? "fv-tech-b-stage fv-tech-b-stage--out"
             : "fv-tech-b-stage"
         }
-        aria-hidden={!showReel}
+        // The reel is decoration: the headline below says the same thing, and
+        // each word is drawn three times (two ghosts), so screen readers skip
+        // it entirely.
+        aria-hidden
         {...(!showReel ? { inert: true } : {})}
       >
         <div className="fv-tech-b-stage__word" key={word}>
@@ -114,7 +117,7 @@ export default function TechReveal() {
                 : "fv-tech__lede fv-tech__fade"
             }
           >
-            No machine can understand your values, weigh your trade-offs, or
+            No machine can understand your values, weigh your trade‑offs, or
             guide your family through life&apos;s most personal decisions.
           </p>
         </div>
@@ -145,7 +148,7 @@ export default function TechReveal() {
             <p>
               We use technology, including AI, to run deeper analysis,
               stress-test more scenarios, and cut friction that used to slow
-              planning down. It helps us see further.
+              planning down. It lets us see more.
             </p>
             <p>
               What it can&apos;t do is replace judgment. A model can show you

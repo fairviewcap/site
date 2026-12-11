@@ -13447,3 +13447,368 @@ html.fv-review-on {
     animation: none;
   }
 }
+
+/* Fees: green eyebrow like every other page */
+.fv-fees__eyebrow {
+  color: var(--fv-eyebrow-green);
+}
+
+/* Fees: the schedule as a plain table. Band on the left, rate on the right
+   in large dark numbers, hairline rules between rows. */
+.fv-fee-table {
+  width: 100%;
+  max-width: 36rem;
+  margin: 3rem auto 0;
+  border-collapse: collapse;
+}
+
+.fv-fee-table thead th {
+  padding: 0 0 0.75rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--fv-muted);
+  border-bottom: 1px solid var(--fv-fg);
+}
+
+.fv-fee-table thead th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fv-fee-table tbody th,
+.fv-fee-table tbody td {
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--fv-rule);
+  vertical-align: baseline;
+}
+
+.fv-fee-table__band {
+  padding-right: 1.5rem !important;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--fv-muted);
+}
+
+.fv-fee-table__band .fv-fees__value {
+  font-weight: 600;
+  color: var(--fv-fg);
+}
+
+.fv-fee-table__rate {
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--fv-fg);
+}
+
+@media (max-width: 479px) {
+  .fv-fee-table__band {
+    font-size: 14px;
+  }
+}
+
+/* Fees: keep the subhead compact, no wider than the headline */
+.fv-fees__lede {
+  max-width: 25rem;
+  text-wrap: balance;
+}
+
+/* Fees: grey hairlines between rows; rows fade in one after another. */
+.fv-fee-table tbody th,
+.fv-fee-table tbody td {
+  border-bottom: 0;
+}
+
+.fv-fee-table__row {
+  position: relative;
+}
+
+.fv-fee-table__row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--fv-rule);
+}
+
+.fv-fee-table__band,
+.fv-fee-table__num {
+  opacity: 0;
+}
+
+.fv-fee-table.fv-fees__fade--in .fv-fee-table__band,
+.fv-fee-table.fv-fees__fade--in .fv-fee-table__num {
+  animation: fv-fee-fade 600ms ease both;
+  animation-delay: calc(200ms + var(--fv-row-i) * 260ms);
+}
+
+@keyframes fv-fee-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-fee-table__band,
+  .fv-fee-table__num,
+  .fv-fee-table.fv-fees__fade--in .fv-fee-table__band,
+  .fv-fee-table.fv-fees__fade--in .fv-fee-table__num {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* One continuous header rule, not one per cell (avoids a notch at the join) */
+.fv-fee-table thead th {
+  border-bottom: 0;
+}
+
+.fv-fee-table thead tr {
+  border-bottom: 1px solid var(--fv-fg);
+}
+
+/* Lay the fee table rows out as grids, so the row's divider lines are drawn
+   by the row itself (table rows turn pseudo-elements into extra cells) */
+.fv-fee-table {
+  display: block;
+}
+
+.fv-fee-table thead,
+.fv-fee-table tbody {
+  display: block;
+}
+
+.fv-fee-table tr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+
+/* Fees: three columns, one per asset band. Rate on top, band beneath, a
+   hairline between columns (like the Wealth Management pillars). Phones
+   stack them as rows. */
+.fv-fee-table {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--fv-fg);
+}
+
+.fv-fee-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fv-fee-table tbody {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.fv-fee-table tbody tr {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.75rem 0;
+}
+
+.fv-fee-table__row::after {
+  display: block;
+}
+
+.fv-fee-table tbody th,
+.fv-fee-table tbody td {
+  padding: 0 !important;
+  text-align: left;
+}
+
+.fv-fee-table__rate {
+  order: -1;
+  font-size: clamp(2.4rem, 4.6vw, 3.1rem);
+  letter-spacing: -0.04em;
+  text-align: left;
+}
+
+.fv-fee-table__band {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .fv-fee-table tbody {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fv-fee-table tbody tr {
+    padding: 2rem 1.5rem 0;
+    border-left: 1px solid var(--fv-rule);
+  }
+
+  .fv-fee-table tbody tr:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .fv-fee-table__row::after {
+    display: none;
+  }
+}
+
+/* Fees: a mini pill chart above each rate, the original hatched rail. The
+   pill is 100% of assets in the band; the green mark is the fee to scale
+   (kept at least 3px so it shows). It grows in left to right per column. */
+.fv-fee-table__rate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.fv-fee-pill {
+  display: block;
+  width: 100%;
+  height: 0.85rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--fv-fg) 8%, var(--fv-bg));
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 3px,
+      color-mix(in srgb, var(--fv-fg) 12%, transparent) 3px,
+      color-mix(in srgb, var(--fv-fg) 12%, transparent) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 3px,
+      color-mix(in srgb, var(--fv-fg) 12%, transparent) 3px,
+      color-mix(in srgb, var(--fv-fg) 12%, transparent) 4px
+    );
+  transform-origin: left center;
+}
+
+.fv-fee-pill__fill {
+  display: block;
+  width: max(3px, var(--fv-fee-pct));
+  height: 100%;
+  border-radius: 999px;
+  background: #49cc8a;
+}
+
+.fv-fee-table.fv-fees__fade .fv-fee-pill {
+  transform: scaleX(0);
+}
+
+.fv-fee-table.fv-fees__fade--in .fv-fee-pill {
+  animation: fv-fee-pill-grow 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(200ms + var(--fv-row-i) * 180ms);
+}
+
+@keyframes fv-fee-pill-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-fee-table.fv-fees__fade .fv-fee-pill,
+  .fv-fee-table.fv-fees__fade--in .fv-fee-pill {
+    transform: none;
+    animation: none;
+  }
+}
+
+/* No rule across the top of the columns */
+.fv-fee-table {
+  border-top: 0;
+}
+
+@media (min-width: 640px) {
+  .fv-fee-table tbody tr {
+    padding-top: 0.5rem;
+  }
+}
+
+/* More room above the Continue prompts */
+.fv-fees-page .fv-continue {
+  margin-top: 5.5rem;
+}
+
+@media (min-width: 900px) {
+  .fv-fees-page .fv-continue {
+    margin-top: 7.5rem;
+  }
+}
+
+/* Let each column's contents (and so the pill) span its full width */
+.fv-fee-table tbody tr {
+  align-items: stretch;
+}
+
+/* All three pills the same length, so only the fee mark differs */
+.fv-fee-pill {
+  width: 8.5rem;
+  max-width: 100%;
+}
+
+/* Confidentiality (black page): mint eyebrow, since the eyebrow green is too
+   dim on black at 10px */
+html[data-shell="privacy"] {
+  --fv-eyebrow-green: #8ee4b8;
+}
+
+/* Confidentiality: let the statement end where its text ends instead of
+   filling the screen, so Continue follows sooner */
+.fv-privacy__above {
+  min-height: 0;
+  padding-block: 5rem 0;
+}
+
+@media (min-width: 900px) {
+  .fv-privacy__above {
+    padding-block: 7rem 0;
+  }
+}
+
+.fv-privacy-page .fv-continue {
+  margin-top: 5.5rem;
+}
+
+@media (min-width: 900px) {
+  .fv-privacy-page .fv-continue {
+    margin-top: 7.5rem;
+  }
+}
+
+/* Community: green eyebrow like every other page, and the same room above
+   Continue as the fee page */
+.fv-community__eyebrow {
+  color: var(--fv-eyebrow-green);
+}
+
+.fv-community .fv-continue {
+  margin-top: 5.5rem;
+}
+
+@media (min-width: 900px) {
+  .fv-community .fv-continue {
+    margin-top: 7.5rem;
+  }
+}

@@ -158,7 +158,7 @@
       {
         "question": "Do fees go down as assets grow?",
         "slug": "do-fees-go-down-as-assets-grow",
-        "answer": "Yes. As assets increase, the percentage declines. We also combine assets across families, which can further reduce fees. Billed quarterly.",
+        "answer": "Yes. As assets increase, the percentage declines. We also combine your family’s accounts, which can further reduce fees. Billed quarterly.",
         "more": {
           "href": "/firm/fees",
           "label": "See the full fee schedule"
@@ -206,7 +206,7 @@
       {
         "question": "How do you handle client confidentiality?",
         "slug": "how-do-you-handle-client-confidentiality",
-        "answer": "Even when we work with multiple generations of the same family, each relationship is treated as its own. Information is never shared unless you ask us to.",
+        "answer": "Even when we work with multiple generations of the same family, each relationship is treated as its own. We don’t share your information unless you ask us to, or the law requires it.",
         "more": {
           "href": "/firm/privacy",
           "label": "More on confidentiality"
@@ -248,18 +248,9 @@
         }
       },
       {
-        "question": "How does Fairview use technology in the investment process?",
-        "slug": "how-does-fairview-use-technology-in-the-investment-process",
-        "answer": "Technology helps us analyze data, monitor portfolios, and stay organized. But investment decisions ultimately come from human judgment and experience.",
-        "more": {
-          "href": "/firm/technology",
-          "label": "Tools change. Relationships last."
-        }
-      },
-      {
-        "question": "Do you use artificial intelligence?",
+        "question": "How do you use technology, including AI?",
         "slug": "do-you-use-artificial-intelligence",
-        "answer": "Like many firms, we use modern analytical tools, including some AI, to help process information and improve efficiency. But decisions about your money are always made by people.",
+        "answer": "Technology, including some AI, helps us analyze data, monitor portfolios, and work more efficiently. But decisions about your money are always made by people, using judgment and experience.",
         "more": {
           "href": "/firm/technology",
           "label": "How we use technology"
