@@ -7190,7 +7190,8 @@ html[data-shell="why"][data-why-field="paper"] .fv-shell__main {
   }
 
   .fv-wm-life__head .fv-wm__section-title,
-  .fv-wm-life__head .fv-wm__domains-lede {
+  .fv-wm-life__head .fv-wm__domains-lede,
+  .fv-wm-page .fv-wm-life__head .fv-wm-kicker {
     margin-left: 0;
     margin-right: 0;
     text-align: left;
@@ -13864,4 +13865,14 @@ html[data-shell="privacy"] {
     object-fit: cover;
     object-position: 40% 100%;
   }
+}
+
+/* Wealth Management: a green eyebrow above each section headline. Read down
+   the page they tell the client's path, matching the IM section kickers. */
+.fv-wm-page .fv-wm-kicker {
+  margin: 0 0 0.85rem;
+}
+
+.fv-wm-page .fv-wm-kicker--center {
+  text-align: center;
 }

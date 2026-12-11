@@ -157,6 +157,7 @@ export default function WealthManagementPage() {
                 </div>
               </figure>
 
+              <p className="fv-wm__eyebrow fv-wm-kicker fv-wm-kicker--center">Where you stand</p>
               <h2
                 id="wm-pillars"
                 className="fv-wm__section-title fv-wm__section-title--center"
@@ -187,6 +188,7 @@ export default function WealthManagementPage() {
               className="fv-wm__section fv-wm__section--domains"
               aria-labelledby="wm-domains"
             >
+              <p className="fv-wm__eyebrow fv-wm-kicker fv-wm-kicker--center">What we cover</p>
               <h2
                 id="wm-domains"
                 className="fv-wm__section-title fv-wm__section-title--center"
@@ -205,6 +207,7 @@ export default function WealthManagementPage() {
               className="fv-wm__section fv-wm__section--center"
               aria-labelledby="wm-outside"
             >
+              <p className="fv-wm__eyebrow fv-wm-kicker fv-wm-kicker--center">Beyond the portfolio</p>
               <h2
                 id="wm-outside"
                 className="fv-wm__section-title fv-wm__section-title--center"
@@ -229,6 +232,7 @@ export default function WealthManagementPage() {
             >
               <div className="fv-wm-mc-split">
                 <div className="fv-wm-mc-split__copy">
+                  <p className="fv-wm__eyebrow fv-wm-kicker">How you&apos;ll see it</p>
                   <h2 id="wm-tech" className="fv-wm__section-title">
                   Technology built around how you want to see your money.
                   </h2>
@@ -265,6 +269,7 @@ export default function WealthManagementPage() {
                   wide screens, the headline sits in it. */}
               <div className="fv-wm-sky">
                 <div className="fv-wm-sky__copy">
+                  <p className="fv-wm__eyebrow fv-wm-kicker fv-wm-kicker--center">How we work together</p>
                   <h2
                     id="wm-relationship"
                     className="fv-wm__section-title fv-wm__section-title--center"
@@ -327,6 +332,7 @@ export default function WealthManagementPage() {
                 <WmIphoneMedia />
               </div>
               <div className="fv-wm-reach__copy">
+                <p className="fv-wm__eyebrow fv-wm-kicker">How we stay close</p>
                 <h2 id="wm-reach" className="fv-wm__section-title">
                   We meet on your terms, not ours.
                 </h2>
@@ -351,6 +357,7 @@ export default function WealthManagementPage() {
               <WmLifeHorizon
                 heading={
                   <>
+                    <p className="fv-wm__eyebrow fv-wm-kicker fv-wm-kicker--center">What comes next</p>
                     <h2
                       id="wm-path"
                       className="fv-wm__section-title fv-wm__section-title--center"
