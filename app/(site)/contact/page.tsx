@@ -90,6 +90,21 @@ export default function ContactPage() {
             />
           </div>
         </div>
+
+        {/* The Greenbrae office under Mount Tam, full width. The storm sky
+            stays whole (too dark to fade); the ground runs into the footer. */}
+        <figure className="fv-contact-place" data-enter="5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/photography/contact/fv-contact-tam.avif"
+            alt="Fairview's Greenbrae office on the water, with Mount Tam behind."
+            width={2000}
+            height={1050}
+            loading="lazy"
+            decoding="async"
+            className="fv-contact-place__img"
+          />
+        </figure>
       </PageEnter>
     </main>
   );

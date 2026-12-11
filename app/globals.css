@@ -13812,3 +13812,56 @@ html[data-shell="privacy"] {
     margin-top: 7.5rem;
   }
 }
+
+/* Fees: one small label above the three columns, so the rates read as
+   annual */
+.fv-fee-label {
+  width: 100%;
+  max-width: 36rem;
+  margin: 3.5rem auto 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fv-muted);
+}
+
+.fv-fee-label + .fv-fee-table {
+  margin-top: 1.25rem;
+}
+
+/* Contact: the Greenbrae office under Mount Tam closes the page, full width,
+   unfaded. The ground meets the footer, so the figure cancels the page's
+   bottom padding. */
+.fv-contact-place {
+  width: 100vw;
+  max-width: none;
+  margin: 4rem calc(50% - 50vw) -5rem;
+  padding: 0;
+}
+
+.fv-contact-place__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .fv-contact-place {
+    margin-bottom: -7rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .fv-contact-place {
+    margin-top: 5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .fv-contact-place__img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 40% 100%;
+  }
+}
