@@ -135,8 +135,7 @@ export default function PrivacyPolicyPage() {
 
           <h3 id="cookies">Cookies and Other Information Collected by Automated Means</h3>
           <p>
-            We, our service providers (such as WordPress and Google), and our
-            business partners may automatically log information about you, your
+            We, our service providers, and our business partners may automatically log information about you, your
             computer or mobile device, and activity occurring on or through the
             Services. The information that may be collected automatically
             includes your computer or mobile device operating system type and
@@ -248,10 +247,8 @@ export default function PrivacyPolicyPage() {
           <p>
             We may share your personal information with third‐party companies
             and individuals that provide services on our behalf or help us
-            operate the Services (such as customer support, hosting providers
-            such as WordPress, analytics providers such as Google&apos;s Tag
-            Manager, email delivery, marketing, and database management
-            services). These third parties may use your personal information
+            operate the Services (such as customer support, hosting, email
+            delivery, marketing, and database management services). These third parties may use your personal information
             only as authorized by their contracts with us.
           </p>
 
